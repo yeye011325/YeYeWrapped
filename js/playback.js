@@ -169,7 +169,7 @@ const trackGroups=[
   [1,3,'year-tail'],[4,4,'quiz'],[5,5,'hush-02'],[6,6,'quiz'],
   [7,9,'until-i-found-you'],[11,11,'dictionary'],[12,14,'jingle'],
   [15,15,'monster'],[16,18,'two-of-us'],[19,20,'sleep'],[21,21,'fooling'],
-  [23,24,'kiss-tell'],[26,26,'gentiana'],[27,27,'lemonade'],[28,28,'jane-doe']
+  [23,24,'kiss-tell'],[25,25,'geronimo'],[26,26,'gentiana'],[27,27,'lemonade'],[28,28,'jane-doe']
 ];
 const trackGroup=n=>Number.isInteger(n)&&trackGroups.find(([first,last])=>first<=n+1&&n+1<=last);
 function leaveStage(destination) {
@@ -216,6 +216,7 @@ const tracks={
   "sleep": "music/sleep.mp3",
   "fooling": "music/fooling.mp3",
   "kiss-tell": "music/kiss-tell.mp3",
+  "geronimo": "music/geronimo.mp3",
   "gentiana": "music/gentiana.mp3",
   "lemonade": "music/lemonade.mp3",
   "jane-doe": "music/jane-doe.mp3"

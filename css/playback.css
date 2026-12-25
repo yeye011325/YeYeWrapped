@@ -84,6 +84,8 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
 .sleeping:has(.accentSticker) .s1{left:9%}
 .sleeping:has(.accentSticker) .s2{right:9%}
 .lingo .stickerPair,.lexicon .stickerPair{order:5}
+.lingo .stickerPair{align-self:flex-end;margin-right:3%}
+.lingo .accentSticker{width:min(12vw,18vh)}
 .lingo .copy,.lexicon .copy,.recap .copy{gap:1.8vh}
 .recap .copy h1{font-size:min(5.4vw,9vh)}
 .recap .again{bottom:.9em}
@@ -99,6 +101,8 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
  .recap .copy h1{font-size:min(9.6vw,5.4dvh)}
  .recap .copy,.lingo .copy,.lexicon .copy{gap:1.1dvh}
  .lingo .stickerPair,.lexicon .stickerPair{order:0}
+ .lingo .stickerPair{align-self:center;margin-right:0}
+ .lingo .accentSticker{width:min(22vw,10.5dvh)}
  .recap .again{bottom:1.5dvh}
  .racing{width:95%;gap:3dvh}
  .racing .copy{width:94%}
