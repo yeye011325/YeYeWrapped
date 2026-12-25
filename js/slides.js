@@ -22,10 +22,30 @@ slide('Emoji warm-up',4,warmup);
 const usagePage=slides.length;
 slide('Which got more use?',2,()=>play(usageMode));
 const favoritesPage=slides.length;
+function emojiRanking(g){
+  let rank;
+  const rows=g.emoji.map(([e,n],i)=>{
+    if(g.emoji[i-1]?.[1]!==n) rank=i+1;
+    const tied=rank!==i+1||g.emoji[i+1]?.[1]===n;
+    return `<div class="rank"><small>${tied?'T'+rank:String(rank).padStart(2,'0')}</small><span class="emoji">${emoji(e)}</span><b>${fmt(n)}</b></div>`;
+  });
+  return `<div><h2>${g.name}</h2><div class="emojiList" tabindex="0" role="region" aria-label="${g.name} emoji rankings">${rows.slice(0,5).join('')}<div class="extraEmoji" id="extra-${g.name}" hidden>${rows.slice(5).join('')}</div></div></div>`;
+}
+function toggleEmojiRanks(btn){
+  const open=btn.getAttribute('aria-expanded')!=='true';
+  btn.setAttribute('aria-expanded',String(open));
+  btn.textContent=open?'Hide the rest ▴':'See the rest ▾';
+  document.querySelectorAll('.emojiList').forEach(list=>{
+    const extra=list.querySelector('.extraEmoji');
+    extra.hidden=!open;
+    list.scrollTop=open?extra.offsetTop:0;
+  });
+}
 slide('Favorite emojis',2,()=>split(
   headline('03 / From the keyboard',`<span class="loveTitle">Love is in the air</span><span class="emoji">${emoji(both.emoji[0][0])}</span> took<br>the crown.`,`You typed it <b>${fmt(both.emoji[0][1])} times</b> between you. ${yejin.emoji[0][0]==='🩷'?'예진이 preferred hers in pink.':''}`)+
   leader(fmt(both.typed),'emojis in your messages'),
-  `<div class="ranks">${[caleb,yejin].map(g=>`<div><h2>${g.name}</h2>${g.emoji.map(([e,n],i)=>`<div class="rank"><small>0${i+1}</small><span class="emoji">${emoji(e)}</span><b>${fmt(n)}</b></div>`).join('')}</div>`).join('')}</div>`));
+  `<div class="ranks">${[caleb,yejin].map(emojiRanking).join('')}</div>
+   <button id="toggleEmojiRanks" aria-expanded="false" aria-controls="extra-${caleb.name} extra-${yejin.name}">See the rest ▾</button>`));
 slide('The sushi showdown',1,()=>split(
   headline('04 / An oddly close race','One piece<br>apart.',`Of all the things you could have tied on, it was almost sushi. <b>${win(caleb.sushi,yejin.sushi)} wins by ${Math.abs(yejin.sushi-caleb.sushi)}.</b>`)+
   compare('Sushi emojis',caleb.sushi,yejin.sushi),
@@ -175,6 +195,7 @@ document.addEventListener('click',e=>{
   if(!btn) return;
   const {go,sticker,hour}=btn.dataset;
   if(btn.id==='toggleRest') return toggleRest(btn,groups[index-topStart+1]);
+  if(btn.id==='toggleEmojiRanks') return toggleEmojiRanks(btn);
   if(btn.id==='showMonths') return showMonths(groups[index-topStart+1]);
   if(btn.dataset.favorite!==undefined) {
     const step=Number(btn.dataset.favorite),forward=step>favoriteStep;
@@ -223,7 +244,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 let start;
-$('stage').addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('#moreStickers')?e.touches[0]:null},{passive:true});
+$('stage').addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('#moreStickers,.emojiList')?e.touches[0]:null},{passive:true});
 $('stage').addEventListener('touchend',e=>{
   if(!start) return;
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;

@@ -85,6 +85,11 @@ section{width:min(85%,1920px);margin:auto;flex-shrink:0;animation:enter .45s cub
 .rank,.tr{padding:.68em 0;font-size:clamp(17px,min(1.7vw,3vh),35px);letter-spacing:-.045em}
 .rank .emoji{font-size:1.55em}
 .rank small{font-weight:700}
+.ranks>div{min-width:0}
+.emojiList{position:relative;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.extraEmoji{position:absolute;inset:100% 0 auto}
+#toggleEmojiRanks{margin-top:1em;border:2px solid;border-radius:99px;padding:.55em 1.15em;font-size:clamp(15px,2vh,23px);font-weight:700}
+#toggleEmojiRanks:hover,#toggleEmojiRanks[aria-expanded=true]{background:#1a101d;color:#fff9ef;border-color:#1a101d}
 .table{width:100%}
 .tr{display:grid;grid-template-columns:1.22fr 1fr 1fr;align-items:center;text-align:right;gap:.36em}
 .tr span{text-align:left;display:flex;align-items:center}
