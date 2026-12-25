@@ -1,5 +1,5 @@
 'use strict';
-const {groups,assets,first,last,uncertain,excluded,bonus}=wrappedData;
+const {groups,assets,first,last,uncertain,excluded,bonus,decorations}=wrappedData;
 const [both,caleb,yejin]=groups, c=both.calls;
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('en-US');

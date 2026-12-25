@@ -24,7 +24,7 @@
 .podium,.morning,.echoes{position:relative;display:grid;width:min(100%,60vh);justify-items:center}
 .podium{aspect-ratio:1;background:var(--pink);border-radius:50%;place-content:center;gap:1.5vh;box-shadow:0 9px var(--ink);border:3px solid}
 .podium>.emoji{font-size:min(12vw,19vh);line-height:1.15;rotate:-8deg}
-.podium>div:last-child{display:flex;align-items:center;gap:min(3vw,5vh);text-align:center}
+.podium>div:not(.stickerPair){display:flex;align-items:center;gap:min(3vw,5vh);text-align:center}
 .podium .leader span{font-weight:700}
 .podium .s2{color:var(--purple)}
 .racePicker{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}

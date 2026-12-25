@@ -4016,6 +4016,255 @@ const wrappedData = {
         "loopOffset": 42,
         "path": "stickers/4447033-003.webp"
       }
+    },
+    "4448599-004": {
+      "src": "stickers/4448599-004.png",
+      "label": "Sweet Heartbeat Bearzzing",
+      "motion": {
+        "ms": 2800,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4448599-004.webp"
+      }
+    },
+    "4448598-004": {
+      "src": "stickers/4448598-004.png",
+      "label": "Sweet Heartbeat Rabbitzzing",
+      "motion": {
+        "ms": 1800,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4448598-004.webp"
+      }
+    },
+    "4447033-004": {
+      "src": "stickers/4447033-004.png",
+      "label": "Squishy Love Rabbitzzing",
+      "motion": {
+        "ms": 1600,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4447033-004.webp"
+      }
+    },
+    "4448599-005": {
+      "src": "stickers/4448599-005.png",
+      "label": "Sweet Heartbeat Bearzzing",
+      "motion": {
+        "ms": 2280,
+        "frames": 19,
+        "loopOffset": 42,
+        "path": "stickers/4448599-005.webp"
+      }
+    },
+    "4448599-023": {
+      "src": "stickers/4448599-023.png",
+      "label": "Sweet Heartbeat Bearzzing",
+      "motion": {
+        "ms": 2160,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4448599-023.webp"
+      }
+    },
+    "4448599-024": {
+      "src": "stickers/4448599-024.png",
+      "label": "Sweet Heartbeat Bearzzing",
+      "motion": {
+        "ms": 2640,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4448599-024.webp"
+      }
+    },
+    "4447650-022": {
+      "src": "stickers/4447650-022.png",
+      "label": "Sniff Sniff Mine Rabbitzzing",
+      "motion": {
+        "ms": 2100,
+        "frames": 15,
+        "loopOffset": 42,
+        "path": "stickers/4447650-022.webp"
+      }
+    },
+    "4447649-022": {
+      "src": "stickers/4447649-022.png",
+      "label": "Sniff Sniff Mine Bearzzing",
+      "motion": {
+        "ms": 2100,
+        "frames": 15,
+        "loopOffset": 42,
+        "path": "stickers/4447649-022.webp"
+      }
+    },
+    "4442708-013": {
+      "src": "stickers/4442708-013.png",
+      "label": "Adorable Couple Bearzzing",
+      "motion": {
+        "ms": 2400,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4442708-013.webp"
+      }
+    },
+    "4442707-014": {
+      "src": "stickers/4442707-014.png",
+      "label": "Adorable Couple Rabbitzzing",
+      "motion": {
+        "ms": 2000,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4442707-014.webp"
+      }
+    },
+    "4447033-002": {
+      "src": "stickers/4447033-002.png",
+      "label": "Squishy Love Rabbitzzing",
+      "motion": {
+        "ms": 3360,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4447033-002.webp"
+      }
+    },
+    "4449150-007": {
+      "src": "stickers/4449150-007.png",
+      "label": "Smol Precious Bearzzing",
+      "motion": {
+        "ms": 2800,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4449150-007.webp"
+      }
+    },
+    "4449150-010": {
+      "src": "stickers/4449150-010.png",
+      "label": "Smol Precious Bearzzing",
+      "motion": {
+        "ms": 2160,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4449150-010.webp"
+      }
+    },
+    "4448599-019": {
+      "src": "stickers/4448599-019.png",
+      "label": "Sweet Heartbeat Bearzzing",
+      "motion": {
+        "ms": 2640,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4448599-019.webp"
+      }
+    },
+    "4448598-019": {
+      "src": "stickers/4448598-019.png",
+      "label": "Sweet Heartbeat Rabbitzzing",
+      "motion": {
+        "ms": 2640,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4448598-019.webp"
+      }
+    },
+    "4447033-010": {
+      "src": "stickers/4447033-010.png",
+      "label": "Squishy Love Rabbitzzing",
+      "motion": {
+        "ms": 2400,
+        "frames": 16,
+        "loopOffset": 42,
+        "path": "stickers/4447033-010.webp"
+      }
+    },
+    "4447650-017": {
+      "src": "stickers/4447650-017.png",
+      "label": "Sniff Sniff Mine Rabbitzzing",
+      "motion": {
+        "ms": 2880,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4447650-017.webp"
+      }
+    },
+    "4447649-017": {
+      "src": "stickers/4447649-017.png",
+      "label": "Sniff Sniff Mine Bearzzing",
+      "motion": {
+        "ms": 2880,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4447649-017.webp"
+      }
+    },
+    "4449150-008": {
+      "src": "stickers/4449150-008.png",
+      "label": "Smol Precious Bearzzing",
+      "motion": {
+        "ms": 2640,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4449150-008.webp"
+      }
+    },
+    "4449151-008": {
+      "src": "stickers/4449151-008.png",
+      "label": "Smol Precious Rabbitzzing",
+      "motion": {
+        "ms": 2200,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4449151-008.webp"
+      }
     }
+  },
+  "decorations": {
+    "7": [
+      "4448599-004",
+      "4448598-004"
+    ],
+    "8": [
+      "4447033-004",
+      "4448599-005"
+    ],
+    "9": [
+      "4448599-023",
+      "4448599-024"
+    ],
+    "11": [
+      "4447650-022",
+      "4447649-022"
+    ],
+    "12": [
+      "4442708-013",
+      "4442707-014"
+    ],
+    "13": [
+      "4447033-002",
+      "4447032-003"
+    ],
+    "14": [
+      "4449150-007"
+    ],
+    "15": [
+      "4449150-010"
+    ],
+    "16": [
+      "4448599-019",
+      "4448598-019"
+    ],
+    "19": [
+      "4447033-010"
+    ],
+    "26": [
+      "4447650-017",
+      "4447649-017"
+    ],
+    "27": [
+      "4449150-008"
+    ],
+    "28": [
+      "4449151-008"
+    ]
   }
 };

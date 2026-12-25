@@ -44,7 +44,35 @@ async function playSticker(img,cycles=openingCycles) {
   img.onerror=()=>stopSticker(img);
   img.src=active.url;
 }
+function decorateSlide(root){
+  const n=index+1,keys=decorations[n],section=root.querySelector('section');
+  if(!keys||!section||section.dataset.decorated) return;
+  section.dataset.decorated=n;
+  const copy=section.querySelector('.copy');
+  const pictures=keys.map(key=>image(key,'accentSticker cutout'));
+  const row='<div class="stickerPair">'+pictures.join('')+'</div>';
+  if(n===7){
+    section.querySelectorAll('.ranks h2').forEach((heading,i)=>heading.insertAdjacentHTML('beforeend',pictures[i]));
+  }else if(n===8||n===9){
+    const art=section.querySelector('.sushi,.podium');
+    art.insertAdjacentHTML('beforeend',row);
+  }else if(n===12||n===13){
+    const hero=copy.querySelector('.namehero');
+    hero.querySelector('img').remove();
+    hero.insertAdjacentHTML('afterbegin',pictures[0]);
+    hero.insertAdjacentHTML('beforeend',pictures[1]);
+  }else if(n===15){
+    copy.querySelector('.onebaby').insertAdjacentHTML('beforeend',pictures[0]);
+  }else if(n===19){
+    section.querySelector('.sleeping img').insertAdjacentHTML('afterend',pictures[0]);
+  }else if(n>=26){
+    copy.querySelector('h1').insertAdjacentHTML('beforeend',row);
+  }else{
+    copy.insertAdjacentHTML('beforeend',row);
+  }
+}
 function preparePlayback(root) {
+  if(root===$('stage')) decorateSlide(root);
   const replayAll=()=>{
     for(const sticker of root.querySelectorAll('img[data-motion]')){
       if(!sticker.closest('.dancefloor,.morning')) playSticker(sticker);

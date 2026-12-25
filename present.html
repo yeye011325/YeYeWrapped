@@ -1,8 +1,291 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Present</title>
-<style>body{margin:0;display:grid;place-items:center;min-height:100dvh;font:700 2rem system-ui}</style>
-<body>present</body>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183b39">
+<title>마음 우체국 · Merry Christmas</title>
+<style>
+:root{--red:#a63c37;--green:#214d3d;--ink:#49382b;--gold:#c6a16a;--paper:#fff1d3;--background:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;background:#7c9ac0;color:var(--ink)}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #ffdb80;outline-offset:4px}
+[hidden]{display:none!important}
+#intro,#letterScene{position:fixed;inset:0;isolation:isolate}
+#intro{display:grid;place-items:center;background:#b9d6e1;z-index:5}
+#intro::before{content:"";position:absolute;inset:-30px;background:var(--background) center 45%/cover;filter:blur(25px) brightness(.88);opacity:.85;z-index:-1}
+#introVideo{width:100%;height:100%;height:100dvh;object-fit:contain;display:block;background:transparent}
+#gate{position:absolute;inset:0;display:grid;place-items:center;z-index:2;background:linear-gradient(180deg,rgba(24,54,65,.18),rgba(22,40,48,.50));padding:24px;text-align:center}
+.gate-card{width:min(380px,94vw);padding:25px 26px 27px;border:2px solid #d8ad77;border-radius:22px;background:rgba(255,246,224,.97);box-shadow:0 16px 50px #14283055}
+.gate-card small{font-size:12px;letter-spacing:.23em;color:var(--red);font-weight:800}
+.gate-card h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,6vw,34px);color:var(--green);margin:12px 0 8px}
+.gate-card p{font-size:14px;line-height:1.55;color:#755a49;margin:0 0 17px}
+.primary{border:1px solid #84302e;background:var(--red);color:white;border-radius:99px;padding:12px 23px;font-weight:700;box-shadow:0 4px 0 #78312d}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #78312d}
+.intro-tools{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:3;display:flex;gap:8px}
+.small-btn{border:1px solid #fff9;border-radius:99px;padding:8px 12px;background:#173d3bba;color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(5px)}
+#flash{position:fixed;inset:0;background:white;opacity:0;pointer-events:none;z-index:20}
+#flash.reveal{transition:opacity .72s ease-out}
+#letterScene{overflow:hidden;display:grid;place-items:center;padding:clamp(15px,4vh,40px) 16px;background:#8ba8d0;z-index:1}
+#letterScene::before{content:"";position:absolute;inset:0;background:var(--background) center 43%/cover no-repeat;z-index:-3}
+#letterScene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#173b5220,#173b5206 45%,#102b3a2d),radial-gradient(ellipse at 50% 50%,#fff2d30a 25%,#122e492b 95%);z-index:-2;pointer-events:none}
+.snowfall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.flake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:fall var(--t) linear var(--d) infinite;box-shadow:0 0 5px #fff8}
+@keyframes fall{to{transform:translate(var(--dx),calc(100dvh + 25px))}}
+.corner-label{position:absolute;top:max(11px,env(safe-area-inset-top));left:18px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.15em;text-shadow:0 1px 5px #204031;z-index:1}
+.scroll-wrap{position:relative;width:min(610px,calc(100vw - 44px));height:min(730px,calc(100dvh - 65px));max-height:calc(100dvh - 65px);display:flex;flex-direction:column;opacity:0;transform:translateY(15px) scale(.98);transition:transform .65s cubic-bezier(.2,.8,.25,1),opacity .45s ease;z-index:2}
+#letterScene.open .scroll-wrap{opacity:1;transform:none}
+.paper{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;max-height:none;margin:0 13px;padding:28px clamp(23px,5vw,49px) 24px;background:
+  radial-gradient(ellipse at 18% 20%,#fff9e8aa 0%,transparent 58%),
+  radial-gradient(ellipse at 82% 76%,#d3a36829,transparent 63%),
+  repeating-linear-gradient(0deg,#dabd8c08 0 1px,transparent 1px 4px),
+  linear-gradient(90deg,#d7b681 0%,#f5dfb4 5%,#fff1d4 15%,#fff5dc 49%,#fff0d0 87%,#edce9b 96%,#d0aa70 100%);
+border-left:1px solid #a2764a;border-right:1px solid #a2764a;box-shadow:0 18px 42px #152b3a66, inset 0 0 32px #b7895133}
+.roller{position:relative;height:24px;min-height:24px;width:100%;border:1.5px solid #ad7c46;border-radius:13px;background:linear-gradient(180deg,#dabb83 0%,#fff0c4 24%,#eed2a1 42%,#d3aa70 76%,#b5804d 100%);box-shadow:0 5px 9px #41251438;z-index:4}
+.roller::before,.roller::after{content:"";position:absolute;width:19px;height:33px;border:1.4px solid #8c3a32;border-radius:8px;background:linear-gradient(90deg,#8d3530,#ce6255 45%,#983c34);top:-5px;box-shadow:inset 1px 0 3px #fff4}
+.roller::before{left:-3px}.roller::after{right:-3px}
+.roller.bottom{box-shadow:0 8px 15px #39291e55}
+.letter-head{text-align:center;flex-shrink:0;border-bottom:1px solid #b58f604f;padding-bottom:16px}
+.letter-head .eyebrow{color:var(--red);font:700 11px/1.4 Georgia,serif;letter-spacing:.20em;text-transform:uppercase;margin:0 0 9px}
+.letter-head h1{font:700 clamp(29px,5.1vw,42px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.018em;color:#244e3a;margin:0}
+.letter-head .sub{font-size:14px;color:#88664a;margin:10px 0 0;font-weight:650}
+.letter-body{overflow:auto;flex:1;min-height:0;max-height:none;scrollbar-width:thin;scrollbar-color:#b89466 #eed8ad;overscroll-behavior:contain;line-height:1.87;font-size:16px;padding:18px 9px 4px 0;white-space:normal;color:#594536}
+.letter-body p{margin:0 0 17px}
+.letter-body .greeting{font-size:18px;color:#8f3932;font-weight:700}
+.letter-body .placeholder{color:#9d8062;font-style:italic}
+.letter-body .signature{font-weight:700;text-align:right;color:#8b4033;font-size:17px;margin:24px 0 5px}
+.footer{display:flex;align-items:center;justify-content:center;gap:9px;padding-top:13px;flex-shrink:0}
+.footer span{font:italic 13px Georgia,"Times New Roman",serif;color:#926c46}
+.icon-heart{color:var(--red);font-size:17px}
+.seal{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;margin:-5px auto 0;border-radius:50%;background:radial-gradient(circle at 34% 25%,#d76c5f,#a63c37 65%,#822f2a);border:2px solid #8f3832;box-shadow:0 3px 5px #7b422c55,inset 0 0 0 3px #d05c4a;font-size:20px;color:#f9dcac}
+.decor{position:absolute;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 3px #20383033)}
+.holly{width:92px;height:62px;left:-5px;top:-26px;transform:rotate(-12deg)}
+.hat{width:100px;right:-8px;top:-44px;transform:rotate(12deg)}
+.tree-left{width:105px;height:145px;left:-86px;bottom:-5px}
+.tree-right{width:105px;height:145px;right:-85px;bottom:-2px;transform:scaleX(-1)}
+.deer{width:120px;height:120px;left:-106px;bottom:81px;transform:rotate(-5deg)}
+.present{width:75px;right:-62px;bottom:112px;transform:rotate(7deg)}
+.replay{position:absolute;z-index:6;bottom:max(10px,env(safe-area-inset-bottom));right:14px;border:1px solid #f9ecd2b3;color:#fff;background:#244637d9;padding:8px 13px;border-radius:30px;font-size:13px;backdrop-filter:blur(4px)}
+/* Paper remains a readable inner scroll on compact phones, not a page that pans horizontally. */
+@media(max-width:780px){
+ #letterScene{padding:24px 10px}
+ .scroll-wrap{width:min(610px,calc(100vw - 34px));height:min(730px,calc(100dvh - 96px));max-height:calc(100dvh - 96px)}
+ .paper{margin:0 9px;padding:24px clamp(16px,5vw,28px) 17px;max-height:none}
+ .letter-head{padding-bottom:13px}
+ .letter-body{max-height:none}
+ .tree-left{width:55px;height:79px;left:-21px;bottom:-17px}
+ .tree-right{width:55px;height:79px;right:-21px;bottom:-17px}
+ .deer{width:61px;height:65px;left:-24px;bottom:49px}
+ .present{width:43px;right:-19px;bottom:60px}
+ .holly{width:64px;left:-3px;top:-25px;height:51px}
+ .hat{width:70px;right:-3px;top:-35px}
+ .corner-label{display:none}
+ .replay{font-size:12px}
+}
+@media(max-height:545px) and (orientation:landscape){.scroll-wrap{height:calc(100dvh - 42px);max-height:calc(100dvh - 42px)}.paper{padding-top:13px;padding-bottom:9px;max-height:none}.letter-head h1{font-size:27px}.letter-head .sub{margin:5px 0}.letter-head{padding-bottom:8px}.letter-body{max-height:none;padding-top:10px}.footer,.decor.deer,.decor.present{display:none}.replay{bottom:5px}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none}.scroll-wrap,#flash.reveal{transition:none}}
+</style>
+</head>
+<body>
+<!-- REUSABLE ILLUSTRATIONS: all inline, so the page works offline. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="treeArt" viewBox="0 0 100 145">
+ <g stroke="#374c3e" stroke-width="2.7" stroke-linejoin="round">
+ <path d="M43 121h14v17H43z" fill="#a6744c"/>
+ <path d="M50 14Q36 40 24 49h13Q26 68 14 79h16Q18 99 5 111q44 17 90 0Q81 99 69 79h17Q73 68 62 49h13Q61 37 50 14Z" fill="#4f8767"/>
+ <path d="M50 14q-12 27-27 35l14 1q13 4 25-1h13Q60 37 50 14Z" fill="#eaf5ed" stroke="none"/>
+ <path d="M16 82q31 7 67 0M10 111q42 11 80 0" stroke="#e6eae3" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M50 4l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#f4ca7e" stroke="#9f794d" stroke-width="1.5"/>
+ <g stroke="#fff5d4" stroke-width="1.2"><circle cx="34" cy="64" r="4" fill="#cd6859"/><circle cx="62" cy="65" r="4" fill="#f2cc79"/><circle cx="42" cy="98" r="4.5" fill="#e6a951"/><circle cx="67" cy="101" r="4.5" fill="#c85b51"/><circle cx="23" cy="99" r="4" fill="#d86d56"/></g>
+ </g>
+</symbol>
+<symbol id="deerArt" viewBox="0 0 120 120">
+ <g stroke="#5e4532" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M34 36q-8-9-9-22m9 22-15-11m20 12q1-17 8-26m32 25q9-11 10-23m-10 23 15-9m-20 9q-1-17-8-26" fill="none" stroke="#86613c" stroke-width="4"/>
+ <path d="M37 44Q16 26 14 42q0 17 22 19m47-17q20-18 23-2 1 17-22 19" fill="#b88a58"/>
+ <path d="M39 79q-14 9-13 25 19 9 65 1 1-17-14-27" fill="#b88a58"/>
+ <path d="M31 49Q43 33 61 35q22 1 32 20 12 30-31 39-43-8-31-45Z" fill="#c2925e"/>
+ <ellipse cx="48" cy="66" rx="4" ry="5" fill="#49372c" stroke="none"/><ellipse cx="75" cy="66" rx="4" ry="5" fill="#49372c" stroke="none"/>
+ <ellipse cx="61" cy="78" rx="12" ry="8" fill="#d94e46" stroke="#984038"/>
+ <path d="M39 97q20 6 42 0l3 10q-24 8-48-1Z" fill="#b94d43"/>
+ <path d="M76 105l10 13 15-8-15-12Z" fill="#a83e36"/>
+ </g>
+</symbol>
+<symbol id="hatArt" viewBox="0 0 100 75">
+ <g stroke="#813f35" stroke-width="2.6" stroke-linejoin="round">
+ <path d="M18 54Q20 10 57 11q14 1 28 22L70 32Q60 23 55 36L69 61Z" fill="#c64b43"/>
+ <path d="M14 51q28 4 52 9 5 1 5 8-12 7-58-2-5-6 1-15Z" fill="#fff8e6" stroke="#c1a98a"/>
+ <circle cx="84" cy="33" r="10" fill="#fff9eb" stroke="#c1a98a"/>
+ </g>
+</symbol>
+<symbol id="hollyArt" viewBox="0 0 92 62">
+ <g stroke="#31583f" stroke-width="2" stroke-linejoin="round">
+ <path d="M46 43Q13 40 6 12q10 6 16 0 2 10 12 7-2 7 7 9Z" fill="#387550"/>
+ <path d="M48 43Q54 7 86 5q-7 8-2 15-10 0-11 10-9-2-13 8Z" fill="#51885b"/>
+ <path d="M8 14L45 41 84 7" stroke="#9bc08c" fill="none"/>
+ <g fill="#bf4c45" stroke="#8f3c37"><circle cx="40" cy="42" r="7"/><circle cx="52" cy="43" r="7"/><circle cx="46" cy="52" r="7"/></g>
+ </g>
+</symbol>
+<symbol id="giftArt" viewBox="0 0 80 80">
+ <g stroke="#7b4234" stroke-width="2.3" stroke-linejoin="round">
+ <path d="M10 32h59v39H10z" fill="#c75b4a"/><path d="M7 24h65v13H7z" fill="#d96d57"/>
+ <path d="M34 24h11v47H34z" fill="#eccc89" stroke="#b79052"/>
+ <path d="M40 24q-30-2-23-15 15-9 23 15m0 0q31-4 25-15-14-9-25 15" fill="none" stroke="#dbab64" stroke-width="5"/>
+ </g>
+</symbol>
+</defs>
+</svg>
+
+<section id="letterScene" hidden aria-label="Christmas letter">
+  <div class="snowfall" id="snow" aria-hidden="true"></div>
+  <span class="corner-label" aria-hidden="true">마음 우체국 · 2026</span>
+  <main class="scroll-wrap" id="scrollWrap">
+    <svg class="decor holly" aria-hidden="true"><use href="#hollyArt"/></svg>
+    <svg class="decor hat" aria-hidden="true"><use href="#hatArt"/></svg>
+    <svg class="decor tree-left" aria-hidden="true"><use href="#treeArt"/></svg>
+    <svg class="decor tree-right" aria-hidden="true"><use href="#treeArt"/></svg>
+    <svg class="decor deer" aria-hidden="true"><use href="#deerArt"/></svg>
+    <svg class="decor present" aria-hidden="true" viewBox="0 0 80 80"><use href="#giftArt"/></svg>
+    <div class="roller top" aria-hidden="true"></div>
+    <article class="paper">
+      <header class="letter-head">
+        <p class="eyebrow">Christmas Day · 2026</p>
+        <h1 id="letterTitle" tabindex="-1">To the Love of My Life</h1>
+        <p class="sub">토끼공주님에게</p>
+      </header>
+      <!-- =========================================================
+           EDIT YOUR LETTER HERE. Add or replace <p> paragraphs.
+           The inside of the parchment automatically scrolls for long letters.
+           ========================================================= -->
+      <div class="letter-body" id="letterBody" tabindex="0" aria-label="Letter text">
+        <p class="greeting">토끼공주님, 메리 크리스마스! 🎄</p>
+        <p class="placeholder">여기에 편지 내용을 적어 주세요.</p>
+        <p class="signature">사랑을 담아, 왕곰돌이 ♥</p>
+      </div>
+      <footer class="footer" aria-hidden="true">
+        <span>With all my love</span><span class="icon-heart">♥</span>
+      </footer>
+    </article>
+    <div class="roller bottom" aria-hidden="true"></div>
+    <div class="seal" aria-hidden="true">♥</div>
+  </main>
+  <button class="replay" id="replay">다시 보기 · Replay intro</button>
+</section>
+
+<section id="intro" aria-label="Christmas post office introduction">
+  <video id="introVideo" preload="auto" playsinline disablepictureinpicture aria-label="Christmas bear and rabbit introduction"></video>
+  <div class="intro-tools" id="introTools" hidden>
+    <button class="small-btn" id="soundButton" aria-label="Mute soundtrack">Sound on</button>
+    <button class="small-btn" id="skipButton">Skip intro</button>
+  </div>
+  <div id="gate" hidden>
+    <div class="gate-card">
+      <small>마음 우체국 · CHRISTMAS</small>
+      <h1>A letter for you</h1>
+      <p>토끼공주님을 위한 크리스마스 편지<br>Tap to enter with sound.</p>
+      <button id="startButton" class="primary">편지 열기 · Open letter</button>
+    </div>
+  </div>
+</section>
+<div id="flash" aria-hidden="true"></div>
+<script>
+(() => {
+  "use strict";
+  // Media is local. For deployment, keep the assets folder next to this file.
+  const ASSETS = { intro: "assets/intro.mp4", background: "assets/background.png", poster: "assets/poster.jpg" };
+  const video = document.getElementById("introVideo");
+  const intro = document.getElementById("intro");
+  const gate = document.getElementById("gate");
+  const tools = document.getElementById("introTools");
+  const scene = document.getElementById("letterScene");
+  const flash = document.getElementById("flash");
+  const sound = document.getElementById("soundButton");
+  const start = document.getElementById("startButton");
+  const title = document.getElementById("letterTitle");
+  let state = "intro", animationFrame = 0, transitionTimeout = 0, attempt = 0;
+  function mediaObjectUrl(src) {
+    if (!src.startsWith("data:video/")) return src;
+    const [header, encoded] = src.split(",");
+    const raw = atob(encoded); const bytes = new Uint8Array(raw.length);
+    for (let i=0; i<raw.length; i++) bytes[i]=raw.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], {type:header.slice(5,header.indexOf(";"))}));
+  }
+  document.documentElement.style.setProperty("--background", 'url("' + ASSETS.background + '")');
+  video.poster = ASSETS.poster;
+  video.src = mediaObjectUrl(ASSETS.intro);
+  // One native video, never looped: the white ending reveals the letter.
+  video.loop = false;
+  function updateSound() {
+    sound.textContent = video.muted ? "Sound off" : "Sound on";
+    sound.setAttribute("aria-label", video.muted ? "Unmute soundtrack" : "Mute soundtrack");
+  }
+  function flashFrame() {
+    if (state !== "intro") return;
+    if (Number.isFinite(video.duration) && video.duration>0) {
+      // The approved video reaches pure white just before its own end.
+      const startAt = Math.max(0, video.duration - .68);
+      const opacity = Math.min(1,Math.max(0,(video.currentTime-startAt)/.28));
+      flash.style.opacity=String(opacity*opacity*(3-2*opacity));
+    }
+    animationFrame=requestAnimationFrame(flashFrame);
+  }
+  function revealLetter() {
+    if (state!=="intro") return;
+    state="letter";
+    ++attempt;
+    cancelAnimationFrame(animationFrame);
+    video.pause(); gate.hidden=true; tools.hidden=true;
+    flash.classList.remove("reveal");
+    flash.style.opacity="1";
+    scene.hidden=false;
+    intro.hidden=true;
+    // Wait a frame so the actual white frame bridges the two surfaces.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      scene.classList.add("open");
+      flash.classList.add("reveal");
+      flash.style.opacity="0";
+      title.focus({preventScroll:true});
+    }));
+  }
+  async function playIntro(reset) {
+    const token=++attempt;
+    if(reset) { try { video.currentTime=0; } catch(_){} }
+    try {
+      await video.play();
+      if (state !== "intro" || token!==attempt) return;
+      gate.hidden=true; tools.hidden=false;
+      cancelAnimationFrame(animationFrame); flashFrame();
+    } catch(error) {
+      if(state !== "intro" || token!==attempt) return;
+      // Browsers frequently block sound-on autoplay. A single tap unlocks it.
+      gate.hidden=false; tools.hidden=true;
+      start.focus({preventScroll:true});
+    }
+  }
+  start.addEventListener("click", () => { video.muted=false; updateSound(); playIntro(true); });
+  sound.addEventListener("click",()=>{video.muted=!video.muted;updateSound();});
+  document.getElementById("skipButton").addEventListener("click", revealLetter);
+  video.addEventListener("ended", revealLetter);
+  video.addEventListener("error", ()=>{
+    if(state==="intro"){gate.hidden=false;start.textContent="Open letter";start.onclick=revealLetter;}
+  });
+  document.getElementById("replay").addEventListener("click", () => {
+    state="intro"; clearTimeout(transitionTimeout);
+    scene.classList.remove("open");scene.hidden=true;intro.hidden=false;
+    flash.classList.remove("reveal");flash.style.opacity="0";
+    gate.hidden=true;tools.hidden=true;video.muted=false;updateSound();playIntro(true);
+  });
+  // Snow positioned deterministically, so the composition is stable across reloads.
+  const snow=document.getElementById("snow");
+  for(let i=0;i<36;i++){
+    const f=document.createElement("i"); f.className="flake";
+    f.style.cssText="--x:"+((i*37+13)%100)+"%;--s:"+(2+(i*7)%5)+"px;--o:"+(0.36+(i%5)*.12)+";--t:"+(9+(i*3)%11)+"s;--d:"+( -(i*7)%18 )+"s;--dx:"+((i*23)%100-50)+"px";
+    snow.append(f);
+  }
+  updateSound();
+  playIntro(false);
+})();
+</script>
+</body>
 </html>
