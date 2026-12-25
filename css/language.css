@@ -1,0 +1,73 @@
+.nameall{font-size:clamp(16px,1.28vw,24px);text-decoration:underline;text-underline-offset:.27em}
+.lingo,.nickpage,.baby{gap:4%;grid-template-columns:.92fr 1.08fr}
+.lingo h1,.namehero h1,.baby h1{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:min(6.4vw,11vh);font-weight:900;letter-spacing:-.08em;line-height:1.08}
+.lingo .tabs{border:0;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0}
+.lingo .tabs button{border:2px solid var(--ink)}
+.morewords{border-bottom:2px solid;font-size:clamp(14px,1.35vw,24px)}
+.lingo p,.nickpage p,.baby p{word-break:keep-all}
+.lingo .tabs button:not([aria-pressed=true]):hover{color:var(--ink)}
+.phrasebook{width:100%;background:var(--cream);box-shadow:7px 8px;border:3px solid;border-radius:1.6em;padding:1.3vw 1.7vw;rotate:2deg}
+.phrasebook>*{display:grid;width:100%;grid-template-columns:.9fr 1fr 1fr;align-items:center;gap:0;text-align:center;font-size:clamp(16px,min(1.55vw,2.65vh),32px);letter-spacing:-.05em}
+.phrasebook>div{padding-bottom:.6em;font-size:clamp(16px,1.25vw,30px)}
+.phrasebook button{border-top:1.5px solid;padding:.6em 0}
+.phrasebook button:hover,.namelist button:hover{background:#fff4b6}
+.phrasebook span{display:grid;justify-items:center;gap:.25em}
+.phrasebook button span:first-child{font-size:.87em;font-weight:500}
+.phrasebook span b{background:var(--pink);border-radius:60px;font-size:.82em;padding:0 .55em}
+.phrasebook span:last-child b{background:#ffe35e}
+.namehero,.onebaby{display:flex;align-items:center;gap:1.5vw;font-size:clamp(16px,1.4vw,30px);font-weight:700;text-align:left}
+.namehero img,.onebaby img{width:min(12.5vw,20vh);rotate:-7deg}
+.namehero h1{font-size:min(7.2vw,13vh)}
+.nameall{padding:8px 0}
+.namelist{width:100%}
+.namelist button{display:grid;grid-template-columns:16% 1fr auto;width:100%;text-align:left;border-bottom:2px solid;font-size:min(2.25vw,4vh);padding:.45em .42em;border-radius:0}
+.namelist button:first-child{border:2px solid;border-radius:50px;background:var(--cream);box-shadow:3px 5px;rotate:-2deg;margin-bottom:.3em}
+.namelist strong{letter-spacing:-.04em}
+.namelist button b{font:400 1em Archivo;letter-spacing:-.07em}
+.namelist button span{font-size:.7em;text-align:center}
+.namelist+small{justify-self:start;margin-top:1.2em}
+.onebaby{font-size:clamp(15px,1.23vw,26px)}
+.onebaby img{width:min(10vw,17vh)}
+.baby .tr,.familybody .tr,.allnames .tr{grid-template-columns:1.7fr 1fr 1fr}
+.allnames p{font-size:1em;margin:1em auto}
+.allnames input{width:100%;font:inherit;border-radius:40px;border:2px solid var(--ink);padding:.6em 1em;margin-bottom:.4em;background:white}
+.allnames .tr,.familybody .tr{font-size:clamp(14px,1.4vw,20px)}
+.allnames summary{cursor:pointer;list-style:none}
+.allnames summary::-webkit-details-marker{display:none}
+.allnames summary span::before{content:'+';font-weight:bold;margin-right:.5em}
+.allnames details[open] summary span::before{content:'−'}
+.allnames .familybody{padding:.5em 1em 1em;background:#ffecd4}
+.allnames .familybody .tr{font-size:clamp(14px,1.1vw,18px)}
+.familybody .tr:last-child{background:var(--lime)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .nameall{font-size:15px}
+  @media(max-width:365px){
+    .cover .art{width:min(20dvh,65vw)}
+  }
+  .lingo .copy,.nickpage .copy,.baby .copy{gap:1.45dvh}
+  .lingo h1,.baby h1{font-size:min(12vw,6dvh)}
+  .baby br:first-of-type{display:none}
+  .lingo .tabs{gap:5px}
+  .lingo .tabs button{font-size:14px;padding:.36em .85em}
+  .phrasebook{padding:1.7dvh 3vw;rotate:1deg;border:2px solid;box-shadow:4px 5px}
+  .phrasebook>*{font-size:clamp(14px,2.1dvh,22px)}
+  .phrasebook button{padding:.28em 0}
+  .phrasebook span{gap:0}
+  .lingo small,.namelist+small,.baby small{font-size:clamp(12px,1.65dvh,16px);text-align:center;justify-self:center}
+  .namehero,.onebaby{gap:5vw}
+  .namehero img{width:min(27vw,13dvh)}
+  .namehero h1{font-size:min(15vw,7.2dvh)}
+  .onebaby img{width:min(22vw,12dvh)}
+  .namelist button{font-size:min(5.7vw,2.85dvh);padding:.35em .42em}
+  .nameall{padding:3px 0}
+  .nickpage .visual{margin-top:6px}
+  .baby .tr{font-size:clamp(14px,2dvh,22px)}
+  .baby .onebaby br{display:block}
+}
+@media(max-height:740px) and (max-width:760px) {
+  .lingo .copy,.nickpage .copy{gap:1.15dvh}
+  .lingo p,.nickpage p{font-size:14px}
+  .phrasebook button{padding:.17em 0}
+  .phrasebook{padding:1dvh 2vw}
+  .namelist button{padding:.29em .4em}
+}

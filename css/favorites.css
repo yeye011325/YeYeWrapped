@@ -1,0 +1,90 @@
+#stage:has(.reveal,.leaderboard){touch-action:pan-y pinch-zoom}
+.reveal{gap:4%;grid-template-columns:1fr 1fr}
+.reveal .copy{gap:2.5vh}
+.intro5 h1{font-size:min(5.9vw,10.7vh);line-height:.97}
+.reveal p{font-size:clamp(16px,min(1.48vw,2.6vh),32px)}
+.revealNav,.awardsEnd{display:flex;gap:14px;align-items:center;justify-content:center}
+.revealNav .pill{padding:.85em 1.45em}
+.revealBack{width:clamp(48px,4vw,70px);aspect-ratio:1;border:2px solid;border-radius:50%}
+.revealBack svg{rotate:180deg}
+.revealBack:hover{background:var(--cream)}
+.topPoster,.winnerArt{position:relative;display:grid;place-items:center;isolation:isolate;width:min(40vw,57vh,860px);aspect-ratio:1}
+.topPoster .rings,.winnerArt .rings{rotate:0deg;z-index:-1}
+.topPoster b{font:400 min(27vw,39vh,585px)/1 Archivo;color:var(--cream);-webkit-text-stroke:clamp(3px,.55vw,10px) var(--ink);text-shadow:.035em .035em var(--ink);rotate:-10deg}
+.goldCrown{width:29%;position:absolute;rotate:16deg;right:9%;top:-4%;pointer-events:none;filter:drop-shadow(2px 3px var(--ink))}
+.topPoster .s2,.firstPlace .s2{right:0;top:19%}
+.topPoster .s1,.winnerArt .s1{top:0;left:6%}
+.topPoster .s3,.winnerArt .s3{right:3%;bottom:6%}
+.topPoster .rays,.winnerArt .rays{left:-4%}
+.focus5 h1{font-size:min(13vw,20vh,300px);line-height:.83;letter-spacing:-.09em;margin-left:-.045em}
+.focus5 h2{font:900 min(4.15vw,7.5vh,90px)/1.09 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;letter-spacing:-.065em;word-break:keep-all}
+.winnerArt img{width:74%;position:relative;rotate:-4deg}
+.firstPlace .winnerArt{width:min(43vw,60vh,940px)}
+.firstPlace .rings{rotate:7deg}
+.firstPlace .goldCrown{width:23%;right:12%;top:-9%}
+.leaderboard{text-align:center;padding-block:1vh}
+.leaderboard h1{font-size:min(4.1vw,6.3vh,92px);margin-bottom:.15em}
+.leaderboard p{font-size:clamp(15px,min(1.25vw,2.2vh),25px)}
+.rostrum{display:flex;align-items:flex-end;justify-content:center;gap:.65vw;margin:4.5vh auto 1.9vh}
+.stand{position:relative;flex-direction:column;justify-content:flex-end;width:min(18vw,27vh);gap:.25vh}
+.stand .goldCrown{width:min(4.7vw,6.5vh);top:-14%;right:5%;rotate:21deg}
+.stand img{width:min(10vw,15vh);aspect-ratio:1;object-fit:contain}
+.stand.place1 img{width:min(12.25vw,18.6vh)}
+.stand span{border:2px solid;display:flex;align-items:center;justify-content:center;gap:1em;width:100%;font-size:clamp(15px,min(1.65vw,2.8vh),33px);border-radius:14px 14px 0 0;box-shadow:3px 4px 0;font-weight:700}
+.stand b{font:400 min(3.2vw,5vh) Archivo}
+.place1 span{height:10vh;background:var(--lime)}
+.place2 span{height:7.9vh;background:var(--pink)}
+.place3 span{height:6.15vh;background:var(--cream)}
+.runners{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.85vw;width:min(100%,134vh);margin:auto}
+.runners button{display:flex;flex-direction:column;position:relative;border:2px solid;border-radius:18px;padding:.65vh 0;gap:.2vh;background:#fff6e071}
+.runners img{width:min(9vw,12.7vh);aspect-ratio:1;object-fit:contain}
+.runners span{position:absolute;top:5%;left:4%;border-radius:50%;font-size:clamp(12px,min(1vw,1.7vh),22px);width:2em;line-height:2;background:var(--ink);color:var(--cream)}
+.runners b{font:400 min(1.52vw,2.55vh) Archivo;letter-spacing:-.04em}
+.runners button:hover{background:var(--cream)}
+.awardsEnd{margin-top:1.6vh;gap:2.3em;font-size:clamp(14px,1.2vw,22px)}
+.awardsEnd button{min-height:34px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .reveal{position:relative;gap:2.8dvh;padding-block:1dvh calc(58px + 3dvh)}
+  .reveal .copy{gap:1.7dvh}
+  .revealNav{position:absolute;bottom:1dvh}
+  .revealNav .pill{font-size:16px}
+  .revealNav svg{width:21px}
+  .reveal p{font-size:clamp(14px,2dvh,23px)}
+  .intro5 h1{font-size:min(12vw,7dvh)}
+  .topPoster,.winnerArt,.firstPlace .winnerArt{width:min(72vw,33dvh)}
+  .topPoster b{font-size:min(47vw,22dvh)}
+  .focus5 h1{font-size:min(26vw,12.6dvh)}
+  .focus5 h2{font-size:min(9vw,5dvh)}
+  .firstPlace{gap:4.1dvh}
+  .leaderboard{width:90%;max-width:570px}
+  .leaderboard h1{font-size:min(9vw,5dvh)}
+  .leaderboard p{font-size:clamp(13px,1.95dvh,19px)}
+  .rostrum{gap:1vw;margin:3.2dvh auto 2dvh}
+  .stand{width:32%}
+  .stand .goldCrown{width:min(9vw,5dvh);top:-14%;right:3%}
+  .stand img{width:min(23vw,11.7dvh)}
+  .stand.place1 img{width:min(28vw,14dvh)}
+  .stand span{gap:.5em;border-radius:10px 10px 0 0;box-shadow:2px 2px;font-size:clamp(13px,1.95dvh,20px)}
+  .stand b{font-size:clamp(18px,3.4dvh,32px)}
+  .place1 span{height:8dvh}
+  .place2 span{height:6.8dvh}
+  .place3 span{height:5.6dvh}
+  .runners{grid-template-columns:repeat(8,1fr);gap:1.1dvh 1.4vw}
+  .runners button{grid-column:span 2;border-radius:12px;padding:.7dvh 0}
+  .runners button:nth-child(5){grid-column:2/span 2}
+  .runners img{width:min(18vw,9dvh)}
+  .runners b{font-size:clamp(14px,2dvh,22px)}
+  .runners span{font-size:10px}
+  .awardsEnd{margin-top:1.5dvh}
+}
+@media(max-width:760px) and (max-height:610px){
+  .topPoster{width:28dvh}
+  .topPoster b{font-size:19dvh}
+}
+@media(prefers-reduced-motion:no-preference){
+  .focus5 .winnerArt,.intro5 .topPoster{animation:envelope .53s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes envelope{from{transform:scale(.72) rotate(-10deg);opacity:0}}
+  .stand{animation:enter .5s ease-out both}
+  .place1{animation-delay:.25s}
+  .place2{animation-delay:.12s}
+}
