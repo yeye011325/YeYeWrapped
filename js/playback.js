@@ -138,7 +138,7 @@ function stickerDetail(key,caption) {
 $('modal').addEventListener('close',()=>stopIn($('content')));
 // One-based slide positions. The character-controlled clips run separately.
 const trackGroups=[
-  [1,3,'year-tail'],[4,4,'quiz'],[5,5,'hush-02'],[6,6,'quiz'],
+  [1,3,'year-tail'],[4,4,'quiz'],[5,6,'hush-02'],
   [7,9,'until-i-found-you'],[11,11,'dictionary'],[12,14,'jingle'],
   [15,15,'monster'],[16,18,'two-of-us'],[19,20,'sleep'],[21,21,'fooling'],
   [23,23,'geronimo'],[24,25,'kiss-tell'],[26,26,'gentiana'],[27,27,'lemonade'],[28,28,'jane-doe']
@@ -253,7 +253,7 @@ function syncSoundtrack(){
   let available=!!$('song')||!!group;
   if(group){
     const name=group[2];
-    if(name==='quiz'){
+    if(index===whoPage||index===usagePage){
       const i=index===whoPage?3:usageMode;
       const session=sessions[i];
       available=!session.finished&&session.turn<games[i].length;
