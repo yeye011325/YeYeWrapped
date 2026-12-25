@@ -83,9 +83,15 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
 .sleeping .accentSticker{display:inline-block;rotate:4deg}
 .sleeping:has(.accentSticker) .s1{left:9%}
 .sleeping:has(.accentSticker) .s2{right:9%}
-.lingo .stickerPair,.lexicon .stickerPair{order:5}
-.lingo .stickerPair{align-self:flex-end;margin-right:3%}
-.lingo .accentSticker{width:min(12vw,18vh)}
+.lingo .stickerPair{order:5;align-self:flex-end;translate:12% 0}
+.dictionaryControls{max-width:100%;display:grid;gap:1.4vh}
+.dictionaryControls .stickerPair{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:8px}
+@media(min-width:761px) and (max-height:600px){
+ .lexicon .copy h1{font-size:8.5vh}
+ .lexicon .copy p,.lexicon .tabs{font-size:14px}
+ .lexicon .tabs button{padding:.35em .8em}
+}
+.lingo .accentSticker,.lexicon .accentSticker{width:min(12vw,18vh)}
 .lingo .copy,.lexicon .copy,.recap .copy{gap:1.8vh}
 .recap .copy h1{font-size:min(5.4vw,9vh)}
 .recap .again{bottom:.9em}
@@ -100,9 +106,12 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
  .sleeping img{vertical-align:bottom}
  .recap .copy h1{font-size:min(9.6vw,5.4dvh)}
  .recap .copy,.lingo .copy,.lexicon .copy{gap:1.1dvh}
- .lingo .stickerPair,.lexicon .stickerPair{order:0}
- .lingo .stickerPair{align-self:center;margin-right:0}
- .lingo .accentSticker{width:min(22vw,10.5dvh)}
+ .lingo .stickerPair{order:0;align-self:center;translate:none}
+ .dictionaryControls{gap:.6dvh}
+ .dictionaryControls .stickerPair{gap:4px}
+ .lexicon .accentSticker{width:min(16vw,8dvh)}
+ .lexicon.split{gap:1dvh;padding-block:0}
+ .lexicon .tr{padding:.26em 0}
  .recap .again{bottom:1.5dvh}
  .racing{width:95%;gap:3dvh}
  .racing .copy{width:94%}
@@ -110,36 +119,93 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
 }
 .accentHeading{display:contents}
 .phoneRow{display:flex;align-items:center;width:100%;gap:2vw}
-.phoneArt{width:min(12vw,19vh);overflow:visible;cursor:pointer}
-.receiver{transform-origin:50% 65%}
+.phoneArt{width:min(15vw,23vh);height:auto;border-radius:12%;cursor:pointer}
 .phoneArt:focus-visible{outline:3px solid}
 [data-decorated="17"] .copy,.longest .copy{gap:1.8vh}
 .phoneRow .breakdown{margin:0}
 @media(min-width:761px) and (min-aspect-ratio:4/5){
  [data-decorated="17"] .phoneRow{position:relative}
- [data-decorated="17"] .phoneArt{position:absolute;right:3%;bottom:0;width:min(15vw,24vh)}
- .longest .phoneRow{height:12vh}
- .longest .phoneArt{width:min(16vw,23vh)}
- .same .stickerPair{order:4}
+ [data-decorated="17"] .phoneArt{position:absolute;right:-5%;bottom:0;width:min(16vw,25vh)}
+ [data-decorated="17"] .copy p{max-width:62%}
+ .longest .phoneRow{justify-content:space-between}
+ .longest .phoneArt{width:min(15vw,22vh)}
+ .same .stickerPair{order:4;align-self:flex-end;translate:4% 0}
+ .same.split{padding-block:.6vh}
+ .same .accentSticker{width:min(13vw,19vh)}
+ .same .copy{gap:1.8vh}
+}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ .lingo .copy,.lexicon .copy{gap:1.1vh}
+ .lingo .phrasebook button{padding:.48em 0}
+ .lingo .phrasebook{padding:1.3vh 1.5vw}
+ .lexicon .tr{padding:.36em 0}
+ .lingo,.lexicon,.longest{padding-block:1vh}
+}
+@media(min-width:761px) and (min-aspect-ratio:2/1){
+ .lingo .stickerPair{margin-top:-4vh}
+ .lingo .morewords{max-width:58%;font-size:min(1.3vw,2.6vh)}
+ .lexicon .tabs{font-size:min(1.2vw,2.6vh)}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5){
+ [data-decorated="17"].split{padding-block:0;gap:1dvh}
  .phoneRow{justify-content:center;gap:5vw}
- .phoneArt{width:min(22vw,10.5dvh)}
+ .phoneArt{width:min(24vw,12dvh)}
  .accentHeading{display:flex;align-items:center;justify-content:center;gap:2vw;width:100%}
  .accentHeading .stickerPair{gap:1vw;flex-shrink:0}
  .accentHeading .accentSticker{width:min(16vw,8dvh)}
  .recap .accentHeading h1{font-size:min(8.1vw,4.5dvh)}
  .lingo .accentHeading h1{font-size:min(10vw,5dvh)}
  .same .accentHeading h1,.lexicon .accentHeading h1{font-size:min(9vw,5dvh)}
+ .same .accentHeading .accentSticker{width:min(19vw,10dvh)}
  .same .copy,.longest .copy,[data-decorated="17"] .copy{gap:1.1dvh}
  .recap .copy .accentHeading{gap:1vw}
 }
 @media(max-width:760px) and (max-height:740px){
-  [data-decorated="17"] .phoneArt{width:8dvh}
+ .same.split{gap:.6dvh;padding-block:0}
+  [data-decorated="17"] .phoneArt{width:10dvh}
   [data-decorated="17"] .copy{gap:.95dvh}
   .recap{padding-bottom:61px;gap:1.1dvh}
   .recap .rowset>div{padding:.09em 0}
   .recap .copy{gap:.8dvh}
   .recap .pill,.recap .again{bottom:1dvh;height:43px}
   .recap .card{padding:2.4% 4%}
+}
+
+.phoneRow .phoneArt{height:min(25vh,19vw);width:min(25vh,19vw);object-fit:contain;border-radius:0}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ [data-decorated="17"] .phoneRow .phoneArt,.longest .phoneRow .phoneArt{height:min(29vh,18vw);width:min(29vh,18vw)}
+ .longest .phoneRow{margin-top:-1vh}
+ .longest.split{padding-block:.35vh}
+ .recap.split{width:min(88%,2140px);grid-template-columns:35% 29% 34%;gap:1%;padding-block:1vh}
+ .recap .stickerPair{justify-content:center;align-self:center;width:100%;gap:0}
+ .recap .accentSticker{width:min(100%,43vh)}
+ .recap[data-decorated="26"] .stickerPair{flex-direction:column}
+ .recap[data-decorated="26"] .accentSticker{width:min(83%,30vh)}
+ .recap[data-decorated="26"] img:first-child{align-self:flex-start}
+ .recap[data-decorated="26"] img+img{align-self:flex-end;margin-top:-5vh}
+ .recap .card{width:min(100%,54vh);padding:min(1.7vw,3vh)}
+ .recap .rowset>div{font-size:clamp(14px,min(1.35vw,2.45vh),28px);padding:.27em 0}
+ .recap .copy{gap:1.5vh}
+ .recap .copy h1{font-size:min(5vw,9vh)}
+ .recap .tabs{font-size:clamp(14px,1.29vw,24px)}
+ .recap .again{position:static}
+ .recap .copy{display:grid;justify-items:start;grid-template-columns:auto 1fr;column-gap:1.6vw;align-items:center}
+ .recap .copy>:not(button){grid-column:1/-1}
+ .recap .pill{padding-inline:1em;white-space:nowrap}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .phoneRow .phoneArt,[data-decorated="17"] .phoneRow .phoneArt{height:min(24vw,12dvh);width:min(24vw,12dvh)}
+ .recap .stickerPair{justify-content:center}
+ .recap.split{gap:.8dvh;padding-block:0 7.5dvh}
+ .recap .card{padding:2.3% 4%}
+ .recap .rowset>div{padding:.12em 0}
+ .recap .picks{margin:.25em 0}
+ .recap .pill,.recap .again{height:min(5.8dvh,48px);bottom:.6dvh}
+ .recap .stickerPair .accentSticker{width:min(26vw,12dvh)}
+}
+@media(max-width:760px) and (max-height:740px){
+ .recap .stickerPair .accentSticker{width:10dvh}
+ .recap .rowset>div{padding:.05em 0}
+ .recap .copy p{font-size:14px}
+ .recap .cardtitle{margin-bottom:.15em}
 }

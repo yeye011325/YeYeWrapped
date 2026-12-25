@@ -13,11 +13,11 @@ function registerWords() {
   });
   slide('곰모닝 & 끼모닝',4,()=>split(
     label('The morning ritual')+
-    `<h1 class="morning"><span>곰모닝! ${image('4442708-004','cutout')}</span><span>끼모닝! ${image('4447033-021','cutout')}</span></h1>
+    `<h1 class="morningTitle"><span>곰모닝!</span><span>끼모닝!</span></h1>
     <p>“굿모닝” showed up in just ${mentions('굿모닝')} message. You had two greetings of your own, and both turned up on <b>${sharedMornings} of the same days.</b></p>`+
     leader(fmt(mentions('곰모닝')+mentions('끼모닝')),'matches for your two greetings')+
     '<audio id="song" hidden preload="auto"></audio><div class="morningMusic"><button id="mute">Mute</button><small id="musicNote" aria-live="polite"></small></div>',
-    `<div class="greetingCounts">${['곰모닝','끼모닝'].map(k=>`<strong>${k} <b>${mentions(k)}×</b></strong>`).join('')}${star('s1')}${star('s3')}</div>`,'greetings'));
+    `<div class="greetingCounts morning">${['곰모닝','끼모닝'].map((k,i)=>`<strong>${k} <b>${mentions(k)}×</b>${image(i?'4447033-021':'4442708-004','cutout')}</strong>`).join('')}${star('s1')}${star('s3')}</div>`,'greetings'));
   registerLanguage();
   slide('Our dictionary',5,()=>{
     const d=dictionary[topic];
@@ -44,7 +44,7 @@ function registerGuests() {
     const filtered=guests.filter(g=>guestFilter===0||(guestFilter===1?g.a:g.b));
     const tally=g=>guestFilter===0?g.a+g.b:guestFilter===1?g.a:g.b;
     return split(
-      headline('Special guests','너 뉘구야!!!',`Only <b>${count} of ${fmt(both.stickers)}</b> sticker sends came from outside the Zzing couple packs. ${bear} were Working Out Bear. The other ${count-bear} weren’t bears or rabbits at all.`)+
+      headline('Special guests','너 뉘구야!!!',`Only <b>${count} of ${fmt(both.stickers)}</b> sticker sends came from outside the Zzing couple packs. Working Out Bear made ${bear} appearances. Even the 녹초 rabbit showed up ${sumGuest(guests.filter(g=>g.key==='2211148-031'))} times!`)+
       tabs(['All · '+count,'Caleb · '+sumGuest(guests,'a'),'예진이 · '+sumGuest(guests,'b')],guestFilter,'filter')+
       `<small>${filtered.length} designs · Tap a sticker for its pack and counts.</small>`,
       `<div class="guestgrid ${filtered.length<6?'few':''}">${filtered.map(g=>`<button data-guest="${g.key}" aria-label="${g.label}, ${tally(g)} sends">${image(g.key)}<b>${tally(g)}×</b></button>`).join('')}</div>`,'guests');
@@ -70,7 +70,7 @@ function warmup() {
   const strip=(title,rows,kind)=>`<div class="previewStrip"><h2>${title}</h2><div>${rows.map(([key,n])=>
     `<div>${token(kind,key)}<b>${fmt(n)}×</b></div>`).join('')}</div></div>`;
   return split(headline('Emoji warm-up','No words<br>needed.',
-    `You typed <b>${fmt(both.typed)} emojis</b> and the scan matched <b>${fmt(both.stickers)} stickers</b>. Can you guess what else is there?`),
+    `You typed <b>${fmt(both.typed)} emojis</b> and sent <b>${fmt(both.stickers)} stickers</b>. Can you guess what else is there?`),
     strip('From the keyboard',bonus.preview.emoji,'emoji')+strip('From KakaoTalk',bonus.preview.stickers,'sticker'),'warmup');
 }
 function play(i) {

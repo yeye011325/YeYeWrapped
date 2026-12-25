@@ -54,7 +54,8 @@
 .guestgrid img{width:100%;height:100%;object-fit:contain;min-width:0}
 .guestgrid b{position:absolute;bottom:-2%;right:-2%;font-size:clamp(11px,1.6vh,22px);border-radius:1em;background:var(--ink);color:var(--cream);padding:.12em .45em}
 .guestgrid.few{grid-template-columns:1fr 1fr;width:min(80%,49vh)}
-.guestgrid:not(.few) button:nth-child(21){grid-column:3}
+.guestgrid:not(.few):has(button:nth-child(26)){grid-template-columns:repeat(6,1fr)}
+.guestgrid:not(.few) button:nth-child(25):nth-last-child(3){grid-column:2}
 .guestgrid button:hover{z-index:1;scale:1.07;rotate:-3deg}
 .quiz{gap:4%;grid-template-columns:1fr 1.05fr}
 .popQuiz{font:400 min(4.4vw,7vh)/1 Archivo;letter-spacing:-.05em;background:var(--lime);border:3px solid var(--ink);box-shadow:.08em .08em var(--ink);padding:.14em .32em;transform:rotate(-4deg);margin-bottom:.2em}
@@ -149,17 +150,23 @@
 @media(max-width:370px){.guests .tabs button{padding:.4em .6em}.quiz .tabs button{padding:.5em .35em}}
 
 
+.greetings.split{padding-block:0}
 .greetings .copy{gap:1.9dvh}
-.greetings .morning{font-size:min(6.1vw,9.8dvh)}
-.morning span{display:flex;align-items:center;gap:.28em;white-space:nowrap}
-.morning img{width:1.32em;height:1.22em;object-fit:contain;rotate:-7deg}
-.morning span+span img{rotate:7deg;margin-left:1.02em}
+.greetings .morningTitle{font-size:min(6.1vw,9.8dvh)}
+.morningTitle span{display:block;line-height:1.22;white-space:nowrap}
+.morning strong{position:relative;white-space:nowrap}
+.morning img{position:absolute;width:68%;height:min(18.5dvh,14vw);object-fit:contain;left:-6%;bottom:103%;rotate:7deg}
+.morning strong+strong img{bottom:auto;top:52%;left:auto;right:-48%;rotate:-7deg}
+.greetings.split{min-height:100%}
+.greetings .visual{overflow:clip;overflow-clip-margin:6vw;align-self:stretch}
+.greetings .greetingCounts{align-self:center}
 .greetingCounts{display:grid;position:relative;width:92%;gap:min(4vw,8dvh)}
 .greetingCounts strong{font-size:min(3.35vw,5.9dvh);letter-spacing:-.06em;border-radius:100px;background:var(--cream);border:3px solid;padding:.5em .85em;box-shadow:4px 6px;justify-self:start;rotate:-7deg}
 .greetingCounts strong+strong{justify-self:end;rotate:7deg;background:var(--pink)}
 .greetingCounts .s1{top:-8%;left:83%}
 .greetingCounts .s3{bottom:-4%;right:84%}
 @media(min-aspect-ratio:2/1) and (min-width:761px){
+ .greetingCounts{gap:4.5dvh}
  .greetings .copy{gap:1.45dvh}
  .greetings .copy p{font-size:2.9dvh;max-width:42ch}
  .greetings .leader b{font-size:8dvh}
@@ -167,9 +174,30 @@
  .greetings #mute{padding:.45em 1em}
 }
 @media(max-width:760px),(max-aspect-ratio:4/5){
- .greetings .morning{font-size:min(13vw,7.3dvh)}
+ .greetings .morningTitle{font-size:min(13vw,7.3dvh)}
+ .greetings .visual{align-self:center;flex-shrink:0;overflow-clip-margin:5vw}
+ .greetings .morning strong+strong img{right:-36%;top:73%}
+ .greetings.split{min-height:auto}
+ .greetings .morning img{height:10dvh}
+ .greetings .morning strong:first-child img{left:10%}
  .greetings .copy{gap:1.4dvh}
- .greetingCounts{width:min(88%,43dvh);gap:1.6dvh}
+ .greetingCounts{width:min(88%,43dvh);gap:1.5dvh;margin-block:9.2dvh}
  .greetingCounts strong{font-size:min(6vw,3.2dvh);border-width:2px;box-shadow:2px 4px}
  .greetings #musicNote{font-size:clamp(12px,1.7dvh,16px)}
 }
+@media(max-width:760px) and (max-height:750px){
+ .greetings .morning img{height:8.5dvh}
+ .greetingCounts{margin-block:7dvh 9dvh}
+ .greetings.split{gap:.6dvh}
+ .greetings .copy{gap:.5dvh}
+ .greetings .morningTitle{font-size:6.6dvh}
+}
+#letterButton img{display:block;width:clamp(38px,3.2vw,54px);rotate:-6deg;filter:drop-shadow(0 2px 0 #361d26)}
+#letterOverlay{width:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background:transparent}
+#letterOverlay iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:600px){
+ #letterButton img{width:34px}
+ nav{gap:2.1vw}
+ .brand svg{display:none}
+}
+@media(max-width:420px){nav .recaps{font-size:12px}}

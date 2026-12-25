@@ -43,6 +43,17 @@
 .runners button:hover{background:var(--cream)}
 .awardsEnd{margin-top:1.6vh;gap:2.3em;font-size:clamp(14px,1.2vw,22px)}
 .awardsEnd button{min-height:34px;text-decoration:underline;text-underline-offset:4px}
+#moreStickers{width:min(100%,720px);max-height:48dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--ink) transparent;margin:1vh auto 2vh;background:var(--cream);border:2px solid;border-radius:18px;box-shadow:3px 4px var(--ink)}
+#moreStickers button{width:100%;display:grid;grid-template-columns:3em clamp(54px,9vh,90px) 1fr auto;gap:1em;text-align:left;padding:9px 18px;font-size:clamp(15px,1.25vw,21px)}
+#moreStickers button+button{border-top:1px solid #1a101d33}
+#moreStickers button:is(:hover,:focus-visible){transform:none;background:var(--lime);outline-offset:-4px}
+#moreStickers img{width:100%;aspect-ratio:1;object-fit:contain}
+#moreStickers b{font-family:Archivo;letter-spacing:-.05em}
+#moreStickers .restRank{text-align:center}
+#moreStickers small{display:block;opacity:.72;font-size:.85em;margin-top:3px}
+@media(max-width:600px){
+  #moreStickers button{font-size:14px;gap:7px;padding:8px;grid-template-columns:2.7em 50px 1fr auto}
+}
 @media(max-width:760px),(max-aspect-ratio:4/5){
   .reveal{position:relative;gap:2.8dvh;padding-block:1dvh calc(58px + 3dvh)}
   .reveal .copy{gap:1.7dvh}
@@ -87,4 +98,27 @@
   .stand{animation:enter .5s ease-out both}
   .place1{animation-delay:.25s}
   .place2{animation-delay:.12s}
+}
+
+.awardsEnd #showMonths{border:2px solid;border-radius:99px;padding:.38em .9em;background:var(--cream);box-shadow:2px 3px;text-decoration:none}
+dialog:has(.monthView)>div{padding:clamp(16px,3vh,28px)}
+dialog:has(.monthView) h2{font-size:clamp(22px,4vh,34px);margin-bottom:2vh}
+.monthView{text-align:center}
+.monthStrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:20px;outline-offset:2px}
+.monthSheet{flex:0 0 100%;min-width:0;scroll-snap-align:start;background:var(--sheet);display:grid;justify-items:center;padding:2.3vh 0;gap:.65vh;align-content:center}
+.monthSheet h3,.monthSheet strong{font:400 clamp(28px,min(9vw,5.6vh),56px)/1 Archivo,sans-serif;letter-spacing:-.055em}
+.monthSheet strong{font-size:clamp(20px,3.6vh,34px)}
+.monthPics{display:flex;align-items:center;justify-content:center;gap:4%;width:100%;height:min(31dvh,58vw,310px)}
+.monthPics img{max-width:44%;height:94%;object-fit:contain}
+.monthPics img:only-child{max-width:80%}
+.monthNav{display:flex;align-items:center;justify-content:space-between;margin:1.5vh 0}
+.monthNav button{border-radius:50%;border:2px solid;width:42px;height:42px;font-size:25px}
+.monthJump{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:0 0 1.5vh}
+.monthJump button{border-radius:30px;font-size:clamp(13px,2vh,18px);padding:.45em 0;background:#1a101d0a}
+.monthJump button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.monthView small{font-size:clamp(12px,1.8vh,16px);display:block}
+@media(max-width:760px){
+ .awardsEnd{gap:2vw;font-size:clamp(12px,3.35vw,15px);flex-wrap:wrap}
+ .awardsEnd #showMonths{padding:.4em .5em;gap:4px}
+ .awardsEnd svg{width:16px}
 }

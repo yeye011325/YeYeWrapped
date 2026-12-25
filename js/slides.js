@@ -56,17 +56,17 @@ const moodLabels={love:'Lovey',happy:'Happy',sad:'Sad',angry:'Angry',baby:'Baby 
 slide('Sticker moods',3,()=>split(
   headline('08 / KakaoTalk emoticons',`${fmt(both.stickers)}<br>stickers.`,`${fmt(both.distinct)} different designs. Caleb went big on the cuddles. 예진이 sent ${yejin.moods.angry.count} angry stickers, so we’ll let the little rabbit do the talking.`)+
   `<small>Playful guesses from recognizable designs. Only tagged stickers appear in this breakdown.</small>`,
-  `<div class="table moods"><div class="tr head"><span>Expression</span><b>Caleb</b><b>예진이</b></div>${Object.entries(moodLabels).map(([k,label])=>`<div class="tr"><span>${image(both.moods[k].top)}${label}</span><b>${fmt(caleb.moods[k].count)}</b><b>${fmt(yejin.moods[k].count)}</b></div>`).join('')}</div>`));
+  `<div class="table moods"><div class="tr head"><span>Expression</span><b>Caleb</b><b>예진이</b></div>${Object.entries(moodLabels).map(([k,label])=>`<div class="tr"><span>${image(k==='sleep'?'4449151-009':both.moods[k].top)}${label}</span><b>${fmt(caleb.moods[k].count)}</b><b>${fmt(yejin.moods[k].count)}</b></div>`).join('')}</div>`));
 slide('The 찡찡 award',6,()=>split(
   headline('09 / The pout awards',`올해의<br>찡찡왕은<br>${win(caleb.pout,yejin.pout)}!`,`${caleb.pout>yejin.pout?'곰돌이가':'토끼가'} 더 애기였네… 🍼<br>You sent the matching 찡찡 pair ${both.pout} times.`),
   `<div class="duel">${[caleb,yejin].map((g,i)=>`<div>${image(i?'4447033-019':'4447032-019','cutout')}${leader(fmt(g.pout),g.name)}</div>`).join('')}${star('s1')}${star('s2')}</div>`,'pout'));
 registerDance();
+registerGuests();
 const topStart=slides.length;
 for(const i of [1,2]) {
   const g=groups[i];
   slide(g.name+' • Top 5 & podium',i===1?4:5,()=>favorites(g));
 }
-registerGuests();
 const recapStart=slides.length;
 document.querySelector('.recaps').dataset.go=recapStart;
 $('games').dataset.go=whoPage;
@@ -87,7 +87,8 @@ for(const [i,g] of groups.entries()) {
     <div class="picks">${g.top.slice(0,3).map(([key])=>image(key)).join('')}<span class="emoji">${emoji(g.emoji[0][0])}</span></div><small>Top 3 stickers &amp; favorite emoji</small></div>`,'recap'));
 }
 
-slide('Present',0,()=>'<iframe title="Present" src="present.html" allow="autoplay; fullscreen" style="width:100%;border:0"></iframe>');
+let giftPosition=null;
+slide('Present',0,()=>`<iframe title="Present" src="present.html${giftPosition===null?'':'?opened='+giftPosition}" allow="autoplay; fullscreen" style="width:100%;border:0"></iframe>`);
 let index=0;
 const arrow=`<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12L13 19"/></svg>`;
 $('prev').innerHTML=$('next').innerHTML=arrow;
@@ -127,7 +128,7 @@ function show(n,step=completedFavorites.has(n)?summaryStep:0) {
 function dialog(title,content) {
   $('dialogTitle').textContent=title;
   $('content').innerHTML=content;
-  preparePlayback($('content'));
+  if(!$('content').querySelector('.monthStrip')) preparePlayback($('content'));
   $('modal').showModal();
 }
 $('chapters').onclick=()=>dialog('All slides',`<div class="chapters">${slides.map(({name,bg},i)=>`<button data-go="${i}" aria-current="${i===index?'step':'false'}"><span style="background:${bg}">${pad(i+1)}</span>${name}</button>`).join('')}</div>`);
@@ -144,9 +145,28 @@ $('info').onclick=()=>dialog('About the counts',`<div class="notes">
   <p>Each start counts once for its sender. Times use only calls with an end duration. A switch from voice to video counts once, under video for the ending mode. Durations are hours, minutes and seconds. Sleep calls are estimates of at least three hours with at least two between midnight and 6 AM.</p>
   <h3>Live sticker scan · January 2 – December 22, 2026</h3>
   <p>Dance totals count the matching Adorable Couple #004 bear and rabbit stickers. Each send counts once. Animated stickers normally play three times when a slide opens. Each visit to the dance slide starts a 20-second round of Neon and Beyond. Tap either dancer to replay both. Leaving the slide stops the music.</p>
-  <p>${fmt(both.stickers)} matches from the screen scan. We left out ${uncertain} uncertain and ${excluded} excluded detections. Repeats or misses are possible. Chat placeholders are never added to this count.</p>
+  <p>We started with ${fmt(both.stickers+reduction-confirmedAdds-estimated)} scan matches, added ${confirmedAdds} manually confirmed sends and ${estimated} estimates for 예진이, then reduced Caleb’s top six by ${reduction} in total. The adjusted estimate is ${fmt(both.stickers)} stickers. We left out ${uncertain} uncertain and ${excluded} excluded detections.</p>
   <p>We hand-tagged recognizable designs by expression. ${fmt(Object.values(both.moods).reduce((n,m)=>n+m.count,0))} uses received one tag each. The 찡찡 award counts just the matching Squishy Love #019 designs. The awards are just for fun.</p></div>`);
 $('close').onclick=()=>$('modal').close();
+const letterOverlay=$('letterOverlay');
+function openLetter(){
+  if(letterOverlay.open) return;
+  letterOverlay.innerHTML='<iframe title="Christmas letter" src="christmas.html#letter" allow="autoplay"></iframe>';
+  letterOverlay.showModal();
+}
+$('letterButton').onclick=openLetter;
+letterOverlay.onclose=()=>{
+  letterOverlay.replaceChildren();
+  $('letterButton').focus({preventScroll:true});
+};
+window.addEventListener('message',e=>{
+  const present=$('stage').querySelector('iframe');
+  if(present&&e.source===present.contentWindow&&e.data==='gift:letter') openLetter();
+  if(present&&e.source===present.contentWindow&&e.data?.type==='gift:position'){
+    giftPosition=Number.isFinite(e.data.position)?e.data.position:null;
+  }
+  if(letterOverlay.open&&e.source===letterOverlay.firstElementChild?.contentWindow&&e.data==='letter:closed') letterOverlay.close();
+});
 $('modal').onclick=e=>{if(e.target===$('modal')) $('modal').close()};
 $('prev').onclick=()=>show(index-1);
 $('next').onclick=()=>show(index+1);
@@ -154,6 +174,8 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn) return;
   const {go,sticker,hour}=btn.dataset;
+  if(btn.id==='toggleRest') return toggleRest(btn,groups[index-topStart+1]);
+  if(btn.id==='showMonths') return showMonths(groups[index-topStart+1]);
   if(btn.dataset.favorite!==undefined) {
     const step=Number(btn.dataset.favorite),forward=step>favoriteStep;
     show(index,step);
@@ -170,8 +192,9 @@ document.addEventListener('click',e=>{
   if(hour!==undefined) selectHour(+hour);
   if(sticker) {
     const group=groups[index-topStart+1];
-    const rank=group.top.findIndex(([key])=>key===sticker);
-    stickerDetail(sticker,`${group.name} · #${place(group,rank)} · ${group.top[rank][1]} uses`);
+    const rows=ranking(group),rank=rows.findIndex(([key])=>key===sticker);
+    const count=rows[rank][1];
+    stickerDetail(sticker,`${group.name} · #${place(group,rank)} · ${count} ${count===1?'use':'uses'}`);
   }
 });
 function callDetails() {
@@ -192,7 +215,7 @@ function callDetails() {
   </div>`);
 }
 document.addEventListener('keydown',e=>{
-  if($('modal').open||e.target===$('volume')||e.altKey||e.metaKey||e.ctrlKey) return;
+  if($('modal').open||letterOverlay.open||e.target===$('volume')||e.altKey||e.metaKey||e.ctrlKey) return;
   if(e.key==='ArrowRight'||e.key==='ArrowLeft') {
     e.preventDefault();moveStory(e.key==='ArrowRight'?1:-1);
   } else if(e.key==='Home'||e.key==='End') {
@@ -200,7 +223,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 let start;
-$('stage').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+$('stage').addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('#moreStickers')?e.touches[0]:null},{passive:true});
 $('stage').addEventListener('touchend',e=>{
   if(!start) return;
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
@@ -252,6 +275,8 @@ try {
   if(parent.performance.getEntriesByType('navigation')[0]?.type==='reload'&&parent.history.state?.wrappedMorning)
     openingPage=9;
 } catch { /* Start on the cover if the parent is isolated. */ }
+const requestedSlide=Number(new URLSearchParams(location.search).get('slide'));
+if(Number.isInteger(requestedSlide)&&requestedSlide>=1&&requestedSlide<=slides.length) openingPage=requestedSlide-1;
 if(openingPage) introVisited=true;
 show(openingPage);
 

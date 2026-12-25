@@ -87,6 +87,11 @@ button:focus-visible{outline:3px solid #fff1aa;outline-offset:4px}
 #hint{position:absolute;left:50%;bottom:85px;transform:translateX(-50%);z-index:5;color:#614330;font-size:13px;background:#fff5e5;padding:8px 12px;border-radius:9px;max-width:90vw;text-align:center}
 @media(max-width:370px){#returnButton{font-size:12px;padding:12px}#soundButton{font-size:11px;padding:10px;left:8px}}
 @media(prefers-reduced-motion:reduce){#videoLayer{transition:none}button{transition:none}}
+.gift-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px;border-top:1px solid #c6a16b65;padding-top:20px}
+.gift-actions>*{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#245544;color:#fff8e6;font:700 15px/1.35 system-ui;text-decoration:none;border:0;border-radius:99px;padding:11px 17px;cursor:pointer}
+.gift-actions img{width:32px;rotate:-6deg}
+.gift-actions button{background:var(--red)}
+.gift-actions>*:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -143,6 +148,10 @@ button:focus-visible{outline:3px solid #fff1aa;outline-offset:4px}
     </article>
     <a class="buy-together" href="https://kor.lottedfs.com/kr/display/brand?dispShopNo=10018899&amp;hUa=&amp;hApp=N&amp;hAppVer=&amp;hAsApp=N&amp;hAcclang=en-US&amp;hCountry=KR&amp;hRef=_" target="_blank" rel="noopener noreferrer">우리 같이 향수 사러 가기</a>
     <p class="buy-label">롯데면세점에서 함께 구매하기</p>
+    <div class="gift-actions">
+      <a id="giftLetter" href="christmas.html#letter"><img src="assets/envelope.svg" alt="">Christmas letter</a>
+      <button id="playAgain" type="button">↻ Play again</button>
+    </div>
   </div>
 </section>
 <audio id="music" preload="auto" loop playsinline></audio>
@@ -224,6 +233,30 @@ button:focus-visible{outline:3px solid #fff1aa;outline-offset:4px}
     hint.textContent="영상 파일을 열 수 없어요. 다시 시도해 주세요.";hint.hidden=false;
   });
   const bearBubble=$("bearBubble"),rabbitBubble=$("rabbitBubble"),gift=$("giftButton"),reveal=$("giftReveal");
+  const storageKey='katalk:present:2026';
+  function remember(position){
+    try{
+      if(position===null) sessionStorage.removeItem(storageKey);
+      else sessionStorage.setItem(storageKey,String(position));
+    }catch{}
+    if(parent!==window)parent.postMessage({type:'gift:position',position},'*');
+  }
+  reveal.addEventListener('scroll',()=>{if(state==='revealed')remember(reveal.scrollTop)},{passive:true});
+  $('giftLetter').onclick=e=>{
+    if(parent===window) return;
+    e.preventDefault();
+    parent.postMessage('gift:letter','*');
+  };
+  $('playAgain').onclick=()=>{
+    remember(null);
+    state='picture';
+    reveal.hidden=true;reveal.classList.remove('open');reveal.scrollTop=0;
+    layer.hidden=true;layer.classList.remove('playing');
+    gift.hidden=true;gift.classList.remove('show','unwrapping');gift.disabled=false;
+    for(const bubble of [bearBubble,rabbitBubble]){bubble.hidden=true;bubble.classList.remove('pop')}
+    music.currentTime=0;
+    button.disabled=false;button.click();
+  };
   function showBubble(el){el.hidden=false;el.classList.add("pop");}
   video.addEventListener("ended",()=>{
     if(state!=="video")return;
@@ -243,6 +276,7 @@ button:focus-visible{outline:3px solid #fff1aa;outline-offset:4px}
   gift.addEventListener("click",()=>{
     if(state!=="giftReady")return;
     state="unwrapping";gift.disabled=true;gift.classList.add("unwrapping");rabbitBubble.hidden=true;
+    remember(0);
     // Play through the gift unwrapping, then stop audio when the letter appears.
     setTimeout(()=>{
       state="revealed"; ++musicAttempt; music.pause(); video.pause();
@@ -254,7 +288,15 @@ button:focus-visible{outline:3px solid #fff1aa;outline-offset:4px}
       }));
     },1050);
   });
-  // Playback begins only on returnButton click.
+  let saved=new URLSearchParams(location.search).get('opened');
+  try{saved=sessionStorage.getItem(storageKey)??saved}catch{}
+  if(saved!==null){
+    state='revealed';
+    reveal.hidden=false;reveal.classList.add('open');
+    const restore=()=>{if(state==='revealed')reveal.scrollTop=Number(saved)||0};
+    if($('perfumePhoto').complete)restore();
+    else $('perfumePhoto').addEventListener('load',restore,{once:true});
+  }
 })();
 </script>
 </body>

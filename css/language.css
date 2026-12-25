@@ -19,12 +19,18 @@
 .namehero img,.onebaby img{width:min(12.5vw,20vh);rotate:-7deg}
 .namehero h1{font-size:min(7.2vw,13vh)}
 .nameall{padding:8px 0}
+.nameActions{display:flex;align-items:center;gap:1em}
+.hideNames{border:1.5px solid;border-radius:99px;padding:.35em .95em;font-size:clamp(13px,1vw,17px)}
 .namelist{width:100%}
 .namelist button{display:grid;grid-template-columns:16% 1fr auto;width:100%;text-align:left;border-bottom:2px solid;font-size:min(2.25vw,4vh);padding:.45em .42em;border-radius:0}
 .namelist button:first-child{border:2px solid;border-radius:50px;background:var(--cream);box-shadow:3px 5px;rotate:-2deg;margin-bottom:.3em}
 .namelist strong{letter-spacing:-.04em}
 .namelist button b{font:400 1em Archivo;letter-spacing:-.07em}
 .namelist button span{font-size:.7em;text-align:center}
+.phrasebook .guessRow span,.namelist .guessRow strong,.namelist .guessRow b{filter:blur(.38em);user-select:none;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .phrasebook button span,.namelist button strong,.namelist button b{transition:filter .2s ease}
+}
 .namelist+small{justify-self:start;margin-top:1.2em}
 .onebaby{font-size:clamp(15px,1.23vw,26px)}
 .onebaby img{width:min(10vw,17vh)}

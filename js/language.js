@@ -4,6 +4,16 @@ const languageHead=title=>`<div class="tr head"><span>${title}</span><b>Caleb</b
 const languageRow=(word,counts)=>`<div class="tr"><span>${word}</span><b>${fmt(counts[0])}</b><b>${fmt(counts[1])}</b></div>`;
 let dialectTab=0;
 const grouped=[0,0];
+// Store only revealed row numbers, separately for each person and tab.
+const revealKey=view=>'katalk:2026:nicknameRows:'+view;
+const revealed=Array.from({length:4},(_,view)=>{
+  try{return Number(localStorage.getItem(revealKey(view)))&62}catch{return 0}
+});
+function saveReveals(view,mask){
+  revealed[view]=mask;
+  try{localStorage.setItem(revealKey(view),String(mask))}catch{/* In-memory fallback */}
+}
+const guessRow=(view,j)=>j===0||(revealed[view]&(1<<j))?'':`class="guessRow" data-row="${j}" aria-label="Reveal row ${j+1}"`;
 function registerLanguage() {
   slide('끼국말 사전',3,()=>{
     const page=dialect[dialectTab];
@@ -22,7 +32,7 @@ function registerLanguage() {
 function registerBaby(){
   slide('아가, 아가야, 아가끼',5,()=>split(
       headline('A closer look','아가… <br>토끼?',`“아가” stood on its own as a word in <b>${combined(baby.word)} messages</b>. You wrote “아가끼” or “아가끼야” in <b>${combined(baby.short)}</b>, but never the full “아가 토끼”.`)+
-    `<div class="onebaby">${image('4447032-003')}<span>Only ${combined(baby.alone)} message was just “아가”.<br>${baby.alone[1]===1?'예진이가 보냈어!':'Caleb이 보냈어!'}</span></div>`,
+    `<div class="onebaby"><span>Only ${combined(baby.alone)} message was just “아가”.<br>${baby.alone[1]===1?'예진이가 보냈어!':'Caleb이 보냈어!'}</span></div>`,
     `<div class="table">${languageHead('Messages')}${[['아가 alone','alone'],['아가 as a word','word'],['아가야','call'],['아가 + 토끼','rabbit'],['아가 + 끼 / 끼야','short'],['아가 + 곰…','bear']].map(([name,key])=>languageRow(name,baby[key])).join('')}</div><small>Spacing is optional in the pairs. A separate 아가 can also be part of a pair. Rows can overlap.</small>`,'baby'));
 }
 function nicknameRank(side,mode) {
@@ -33,14 +43,15 @@ function nicknameRank(side,mode) {
 }
 function nicknamePage(i) {
   const mode=grouped[i],top=nicknameRank(i,mode).slice(0,6),winner=top[0];
+  const view=i*2+mode;
   const caption=mode?'Grouped spellings and endings':'Exact words, repeats included';
   const call=i?'토끼가 부르면':'곰이 부르면';
   return split(label(names[i+1]+' → '+names[2-i]+' / Nicknames')+
     `<div class="namehero">${image(i?'4447032-003':'4447033-021','cutout')}<div>${call}<h1>${winner.label}!</h1></div></div>`+
-    `<p>${names[i+1]} wrote <b>${winner.label}</b> ${fmt(winner.n)} times${mode?' across its different forms':''}. ${i?'곰아, 곰앙… one letter makes all the difference.':'And yes, 끼깽 and 꺙이 made the list too.'}</p>`+
+    `<p>${names[i+1]} wrote <b>${winner.label}</b> ${fmt(winner.n)} times${mode?' across its different forms':''}. Can you guess the other five?</p>`+
     tabs(['Exact words','Grouped'],mode,'group'+i)+
-    `<button class="nameall" data-allnames="${i}">Explore all names →</button>`,
-    `<div class="namelist">${top.map(({label,n,group},j)=>`<button data-family="${group}"><span>${pad(j+1)}</span><strong>${label}</strong><b>${fmt(n)}</b></button>`).join('')}</div><small>${caption}. Tap a name to see its variants.</small>`,'nickpage');
+    `<div class="nameActions"><button class="nameall" data-allnames="${i}">Explore all names →</button><button class="hideNames" data-hide-names="${view}" title="Hide revealed names in this tab">Hide</button></div>`,
+    `<div class="namelist" data-view="${view}">${top.map(({label,n,group},j)=>`<button data-family="${group}" ${guessRow(view,j)}><span>${pad(j+1)}</span><strong>${label}</strong><b>${fmt(n)}</b></button>`).join('')}</div><small>${caption}. Tap to reveal, then tap again for variants.</small>`,'nickpage');
 }
 function familyBody(g) {
   const other=g.counts.map((n,i)=>n-g.forms.reduce((s,f)=>s+f.exact[i],0));
@@ -68,6 +79,18 @@ function allNames(side) {
   };
 }
 function languageClick(btn) {
+  if('hideNames' in btn.dataset){
+    saveReveals(+btn.dataset.hideNames,0);
+    redraw('[data-hide-names]');
+    return;
+  }
+  if(btn.classList.contains('guessRow')){
+    const view=+btn.parentElement.dataset.view;
+    saveReveals(view,revealed[view]|(1<<btn.dataset.row));
+    btn.classList.remove('guessRow');
+    btn.removeAttribute('aria-label');
+    return;
+  }
   const d=btn.dataset;
   if('morewords' in d) {
     const picks=[...bonus.language.discoveries].sort((a,b)=>combined(pairScores[b])-combined(pairScores[a]));
