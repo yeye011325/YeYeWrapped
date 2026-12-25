@@ -56,3 +56,76 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
   #musicControls button{width:33px;font-size:21px}
   #volume{width:min(21vw,118px)}
 }
+.accentSticker{display:block;width:min(10vw,15vh);aspect-ratio:1;object-fit:contain;flex-shrink:0}
+.accentSticker.cutout{filter:url(#die) drop-shadow(1px 3px 0 var(--ink))}
+.stickerPair{display:flex;align-items:center;gap:1vw;position:relative;z-index:1}
+.stickerPair img:first-child{rotate:-6deg}
+.stickerPair img+img{rotate:6deg}
+.ranks h2{position:relative;display:flex;align-items:center;justify-content:space-between;padding-bottom:.15em}
+.ranks .accentSticker{width:min(7vw,11vh)}
+.sushi .stickerPair,.podium .stickerPair{position:absolute;inset:auto -4% -1%;justify-content:space-between;pointer-events:none}
+.sushi .accentSticker,.podium .accentSticker{width:30%;pointer-events:auto}
+.podium .stickerPair{inset:-3% -3% auto}
+.podium .s1,.podium .s2{display:none}
+.namehero .accentSticker{width:min(9.8vw,16vh)}
+.namehero .accentSticker:last-child,.onebaby .accentSticker{rotate:6deg}
+.namehero{gap:1vw}
+.onebaby{gap:1vw}
+.onebaby img{flex-shrink:0}
+.sleeping .accentSticker{display:inline-block;rotate:4deg}
+.sleeping:has(.accentSticker) .s1{left:9%}
+.sleeping:has(.accentSticker) .s2{right:9%}
+.lingo .stickerPair,.lexicon .stickerPair{order:5}
+.lingo .copy,.lexicon .copy,.recap .copy{gap:1.8vh}
+.recap .copy h1{font-size:min(5.4vw,9vh)}
+.recap .again{bottom:.9em}
+.recap .accentSticker{width:min(9vw,13vh)}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .accentSticker,.recap .accentSticker{width:min(19vw,9dvh)}
+ .ranks .accentSticker{width:min(14vw,6.8dvh)}
+ .ranks h2{font-size:min(5.5vw,3dvh)}
+ .stickerPair{gap:3vw}
+ .namehero .accentSticker{width:min(21vw,11dvh)}
+ .onebaby img,.onebaby .accentSticker{width:min(19vw,10dvh)}
+ .sleeping img{vertical-align:bottom}
+ .recap .copy h1{font-size:min(9.6vw,5.4dvh)}
+ .recap .copy,.lingo .copy,.lexicon .copy{gap:1.1dvh}
+ .lingo .stickerPair,.lexicon .stickerPair{order:0}
+ .recap .again{bottom:1.5dvh}
+ .racing .podium .stickerPair{inset:-1% -10% auto}
+}
+.accentHeading{display:contents}
+.phoneRow{display:flex;align-items:center;width:100%;gap:2vw}
+.phoneArt{width:min(12vw,19vh);overflow:visible;cursor:pointer}
+.receiver{transform-origin:50% 65%}
+.phoneArt:focus-visible{outline:3px solid}
+[data-decorated="17"] .copy,.longest .copy{gap:1.8vh}
+.phoneRow .breakdown{margin:0}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ [data-decorated="17"] .phoneRow{position:relative}
+ [data-decorated="17"] .phoneArt{position:absolute;right:3%;bottom:0;width:min(15vw,24vh)}
+ .longest .phoneRow{height:12vh}
+ .longest .phoneArt{width:min(16vw,23vh)}
+ .same .stickerPair{order:4}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .phoneRow{justify-content:center;gap:5vw}
+ .phoneArt{width:min(22vw,10.5dvh)}
+ .accentHeading{display:flex;align-items:center;justify-content:center;gap:2vw;width:100%}
+ .accentHeading .stickerPair{gap:1vw;flex-shrink:0}
+ .accentHeading .accentSticker{width:min(16vw,8dvh)}
+ .recap .accentHeading h1{font-size:min(8.1vw,4.5dvh)}
+ .lingo .accentHeading h1{font-size:min(10vw,5dvh)}
+ .same .accentHeading h1,.lexicon .accentHeading h1{font-size:min(9vw,5dvh)}
+ .same .copy,.longest .copy,[data-decorated="17"] .copy{gap:1.1dvh}
+ .recap .copy .accentHeading{gap:1vw}
+}
+@media(max-width:760px) and (max-height:740px){
+  [data-decorated="17"] .phoneArt{width:8dvh}
+  [data-decorated="17"] .copy{gap:.95dvh}
+  .recap{padding-bottom:61px;gap:1.1dvh}
+  .recap .rowset>div{padding:.09em 0}
+  .recap .copy{gap:.8dvh}
+  .recap .pill,.recap .again{bottom:1dvh;height:43px}
+  .recap .card{padding:2.4% 4%}
+}

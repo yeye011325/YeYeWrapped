@@ -87,7 +87,7 @@ for(const [i,g] of groups.entries()) {
     <div class="picks">${g.top.slice(0,3).map(([key])=>image(key)).join('')}<span class="emoji">${emoji(g.emoji[0][0])}</span></div><small>Top 3 stickers &amp; favorite emoji</small></div>`,'recap'));
 }
 
-slide('Present',0,()=>'<iframe title="Present" src="present.html" style="width:100%;border:0"></iframe>');
+slide('Present',0,()=>'<iframe title="Present" src="present.html" allow="autoplay; fullscreen" style="width:100%;border:0"></iframe>');
 let index=0;
 const arrow=`<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12L13 19"/></svg>`;
 $('prev').innerHTML=$('next').innerHTML=arrow;

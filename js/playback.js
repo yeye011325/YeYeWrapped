@@ -44,8 +44,56 @@ async function playSticker(img,cycles=openingCycles) {
   img.onerror=()=>stopSticker(img);
   img.src=active.url;
 }
+// The two phone stickers use the same 1280-unit canvas as the supplied artwork.
+function phoneSticker(rabbit){
+  const fur=rabbit?'#fff':'#ffe6ca',rose=rabbit?'#ffc5ce':'#ffb896';
+  const face=rabbit?
+    'M413 478 C366 259 554 309 550 413 L550 458 L552 407 C556 292 732 308 691 491 C863 574 868 782 719 839 C630 879 428 871 365 840 C213 765 246 564 413 478Z':
+    'M450 460 C477 438 505 419 537 408 Q652 369 777 410 Q827 426 859 456 C967 578 1002 781 810 820 Q637 867 474 815 C299 778 332 567 450 460Z';
+  const body=rabbit?
+    'M419 806 C355 869 270 1057 443 1093 Q480 1105 533 1091 Q630 1114 685 1078 C744 1054 741 933 682 817Z':
+    'M505 776 C438 878 371 1057 555 1080 Q663 1097 723 1080 C850 1065 905 897 796 777Z';
+  const feet=rabbit?
+    'M446 882 C493 864 563 1026 551 1062 C539 1131 330 1094 346 990 M603 910 C613 983 651 1051 697 1074 C753 1065 766 958 704 889':
+    'M542 906 Q569 956 533 1013 Q488 1097 654 1087 C693 1069 677 930 638 921 M810 902 C703 947 636 1079 704 1084 C823 1096 887 994 850 903';
+  const hand=rabbit?
+    'M426 868 C472 809 567 874 520 932 C476 981 280 1010 320 908 Q328 858 383 841 Q403 837 426 868Z':
+    'M491 792 C429 756 408 889 475 921 C538 963 600 891 519 816Z';
+  return `<svg class="phoneArt" viewBox="0 0 1280 1280" role="button" tabindex="0" aria-label="Replay ${rabbit?'rabbit':'bear'} on the phone">
+    <g fill="${fur}" stroke="#151015" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="none" d="${rabbit?'M560 900 Q572 1110 860 1110 H1272':'M560 917 Q541 1087 249 1087 H8'}"/>
+      <path d="${body}"/><path d="${feet}"/>
+      ${rabbit?'':'<circle cx="463" cy="439" r="60"/><circle cx="846" cy="436" r="58"/>'}
+      <path d="${face}"/>
+      <g stroke="none" fill="${rose}"><circle cx="${rabbit?413:457}" cy="${rabbit?748:704}" r="66"/><circle cx="${rabbit?711:790}" cy="${rabbit?745:704}" r="66"/></g>
+      <g fill="#100e10" stroke="none"><circle cx="${rabbit?490:551}" cy="${rabbit?657:609}" r="16"/><circle cx="${rabbit?639:713}" cy="${rabbit?655:613}" r="16"/></g>
+      <path fill="#ffa3ab" stroke-width="11" d="${rabbit?'M537 704 Q558 674 585 702 L579 727 H546Z':'M596 645 Q613 654 630 632 Q644 651 674 647 Q663 696 620 683 Q599 678 596 645Z'}"/>
+      <g class="receiver">
+        <path fill="white" d="${rabbit?'M510 864 C494 782 459 719 575 729 C676 733 629 818 624 876 Q638 943 559 936 Q498 939 510 864Z':'M524 838 L561 740 C590 648 738 700 685 794 L631 893 C601 945 494 905 524 838Z'}"/>
+        <path fill="white" d="${rabbit?'M508 897 C521 849 623 857 625 899 C617 949 498 948 508 897Z':'M521 837 C543 772 663 830 631 892 C602 947 502 898 521 837Z'}"/>
+        <path d="${hand}"/>
+        <path d="${rabbit?'M703 839 C617 766 578 866 642 926 Q677 961 725 1015 Q766 926 703 839Z':'M776 823 Q705 767 661 829 C627 894 756 962 832 871 Q857 789 776 823Z'}"/>
+      </g>
+    </g></svg>`;
+}
+function ringPhone(svg){
+  const receiver=svg.querySelector('.receiver');
+  receiver.getAnimations().forEach(a=>a.cancel());
+  receiver.animate([{transform:'none'},{transform:'translateY(-28px) rotate(-5deg)'},{transform:'rotate(4deg)'},{transform:'none'}],{duration:880,iterations:3,easing:'ease-in-out'});
+}
 function decorateSlide(root){
   const n=index+1,keys=decorations[n],section=root.querySelector('section');
+  if((n===17||n===18)&&section&&!section.dataset.decorated){
+    section.dataset.decorated=n;
+    const button=section.querySelector('.breakdown');
+    button.insertAdjacentHTML('beforebegin','<div class="phoneRow">'+phoneSticker(n===17)+'</div>');
+    button.previousElementSibling.prepend(button);
+    const svg=section.querySelector('.phoneArt');
+    svg.onclick=()=>ringPhone(svg);
+    svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ringPhone(svg)}};
+    ringPhone(svg);
+    return;
+  }
   if(!keys||!section||section.dataset.decorated) return;
   section.dataset.decorated=n;
   const copy=section.querySelector('.copy');
@@ -65,8 +113,13 @@ function decorateSlide(root){
     copy.querySelector('.onebaby').insertAdjacentHTML('beforeend',pictures[0]);
   }else if(n===19){
     section.querySelector('.sleeping img').insertAdjacentHTML('afterend',pictures[0]);
-  }else if(n>=26){
-    copy.querySelector('h1').insertAdjacentHTML('beforeend',row);
+  }else if(n>=26||n===11||n===14||n===16){
+    const title=copy.querySelector('h1');
+    const group=document.createElement('div');
+    group.className='accentHeading';
+    title.before(group);
+    group.append(title);
+    group.insertAdjacentHTML('beforeend',row);
   }else{
     copy.insertAdjacentHTML('beforeend',row);
   }

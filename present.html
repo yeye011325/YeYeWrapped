@@ -2,289 +2,259 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#183b39">
-<title>마음 우체국 · Merry Christmas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#91aad2">
+<title>마음 우체국</title>
+<!-- Optional: set the next page after the closing video or replace the embedded clip. -->
+<script>
+const PRESENT_CONFIG = {
+  giftPage: "",       // e.g. "your-final-gift.html" (empty = reveal the built-in gift screen)
+  sharedMusicId: "postOfficeMusic", // Reuse the persistent player in the parent shell if present.
+  videoOverride: ""   // e.g. "assets/closing.mp4" (empty = use the included closing video)
+};
+</script>
 <style>
-:root{--red:#a63c37;--green:#214d3d;--ink:#49382b;--gold:#c6a16a;--paper:#fff1d3;--background:none}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;background:#7c9ac0;color:var(--ink)}
-button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #ffdb80;outline-offset:4px}
+:root{--picture:none;--sky:#8ca9d2;--ink:#573b31;--red:#a9433b}
+*{box-sizing:border-box}
+html,body{height:100%;width:100%;margin:0;overflow:hidden;background:var(--sky);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",system-ui,sans-serif}
 [hidden]{display:none!important}
-#intro,#letterScene{position:fixed;inset:0;isolation:isolate}
-#intro{display:grid;place-items:center;background:#b9d6e1;z-index:5}
-#intro::before{content:"";position:absolute;inset:-30px;background:var(--background) center 45%/cover;filter:blur(25px) brightness(.88);opacity:.85;z-index:-1}
-#introVideo{width:100%;height:100%;height:100dvh;object-fit:contain;display:block;background:transparent}
-#gate{position:absolute;inset:0;display:grid;place-items:center;z-index:2;background:linear-gradient(180deg,rgba(24,54,65,.18),rgba(22,40,48,.50));padding:24px;text-align:center}
-.gate-card{width:min(380px,94vw);padding:25px 26px 27px;border:2px solid #d8ad77;border-radius:22px;background:rgba(255,246,224,.97);box-shadow:0 16px 50px #14283055}
-.gate-card small{font-size:12px;letter-spacing:.23em;color:var(--red);font-weight:800}
-.gate-card h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(24px,6vw,34px);color:var(--green);margin:12px 0 8px}
-.gate-card p{font-size:14px;line-height:1.55;color:#755a49;margin:0 0 17px}
-.primary{border:1px solid #84302e;background:var(--red);color:white;border-radius:99px;padding:12px 23px;font-weight:700;box-shadow:0 4px 0 #78312d}
-.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #78312d}
-.intro-tools{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:3;display:flex;gap:8px}
-.small-btn{border:1px solid #fff9;border-radius:99px;padding:8px 12px;background:#173d3bba;color:#fff;font-size:13px;font-weight:600;backdrop-filter:blur(5px)}
-#flash{position:fixed;inset:0;background:white;opacity:0;pointer-events:none;z-index:20}
-#flash.reveal{transition:opacity .72s ease-out}
-#letterScene{overflow:hidden;display:grid;place-items:center;padding:clamp(15px,4vh,40px) 16px;background:#8ba8d0;z-index:1}
-#letterScene::before{content:"";position:absolute;inset:0;background:var(--background) center 43%/cover no-repeat;z-index:-3}
-#letterScene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#173b5220,#173b5206 45%,#102b3a2d),radial-gradient(ellipse at 50% 50%,#fff2d30a 25%,#122e492b 95%);z-index:-2;pointer-events:none}
-.snowfall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.flake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:fall var(--t) linear var(--d) infinite;box-shadow:0 0 5px #fff8}
-@keyframes fall{to{transform:translate(var(--dx),calc(100dvh + 25px))}}
-.corner-label{position:absolute;top:max(11px,env(safe-area-inset-top));left:18px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.15em;text-shadow:0 1px 5px #204031;z-index:1}
-.scroll-wrap{position:relative;width:min(610px,calc(100vw - 44px));height:min(730px,calc(100dvh - 65px));max-height:calc(100dvh - 65px);display:flex;flex-direction:column;opacity:0;transform:translateY(15px) scale(.98);transition:transform .65s cubic-bezier(.2,.8,.25,1),opacity .45s ease;z-index:2}
-#letterScene.open .scroll-wrap{opacity:1;transform:none}
-.paper{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;max-height:none;margin:0 13px;padding:28px clamp(23px,5vw,49px) 24px;background:
-  radial-gradient(ellipse at 18% 20%,#fff9e8aa 0%,transparent 58%),
-  radial-gradient(ellipse at 82% 76%,#d3a36829,transparent 63%),
-  repeating-linear-gradient(0deg,#dabd8c08 0 1px,transparent 1px 4px),
-  linear-gradient(90deg,#d7b681 0%,#f5dfb4 5%,#fff1d4 15%,#fff5dc 49%,#fff0d0 87%,#edce9b 96%,#d0aa70 100%);
-border-left:1px solid #a2764a;border-right:1px solid #a2764a;box-shadow:0 18px 42px #152b3a66, inset 0 0 32px #b7895133}
-.roller{position:relative;height:24px;min-height:24px;width:100%;border:1.5px solid #ad7c46;border-radius:13px;background:linear-gradient(180deg,#dabb83 0%,#fff0c4 24%,#eed2a1 42%,#d3aa70 76%,#b5804d 100%);box-shadow:0 5px 9px #41251438;z-index:4}
-.roller::before,.roller::after{content:"";position:absolute;width:19px;height:33px;border:1.4px solid #8c3a32;border-radius:8px;background:linear-gradient(90deg,#8d3530,#ce6255 45%,#983c34);top:-5px;box-shadow:inset 1px 0 3px #fff4}
-.roller::before{left:-3px}.roller::after{right:-3px}
-.roller.bottom{box-shadow:0 8px 15px #39291e55}
-.letter-head{text-align:center;flex-shrink:0;border-bottom:1px solid #b58f604f;padding-bottom:16px}
-.letter-head .eyebrow{color:var(--red);font:700 11px/1.4 Georgia,serif;letter-spacing:.20em;text-transform:uppercase;margin:0 0 9px}
-.letter-head h1{font:700 clamp(29px,5.1vw,42px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.018em;color:#244e3a;margin:0}
-.letter-head .sub{font-size:14px;color:#88664a;margin:10px 0 0;font-weight:650}
-.letter-body{overflow:auto;flex:1;min-height:0;max-height:none;scrollbar-width:thin;scrollbar-color:#b89466 #eed8ad;overscroll-behavior:contain;line-height:1.87;font-size:16px;padding:18px 9px 4px 0;white-space:normal;color:#594536}
-.letter-body p{margin:0 0 17px}
-.letter-body .greeting{font-size:18px;color:#8f3932;font-weight:700}
-.letter-body .placeholder{color:#9d8062;font-style:italic}
-.letter-body .signature{font-weight:700;text-align:right;color:#8b4033;font-size:17px;margin:24px 0 5px}
-.footer{display:flex;align-items:center;justify-content:center;gap:9px;padding-top:13px;flex-shrink:0}
-.footer span{font:italic 13px Georgia,"Times New Roman",serif;color:#926c46}
-.icon-heart{color:var(--red);font-size:17px}
-.seal{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;margin:-5px auto 0;border-radius:50%;background:radial-gradient(circle at 34% 25%,#d76c5f,#a63c37 65%,#822f2a);border:2px solid #8f3832;box-shadow:0 3px 5px #7b422c55,inset 0 0 0 3px #d05c4a;font-size:20px;color:#f9dcac}
-.decor{position:absolute;pointer-events:none;z-index:5;filter:drop-shadow(0 3px 3px #20383033)}
-.holly{width:92px;height:62px;left:-5px;top:-26px;transform:rotate(-12deg)}
-.hat{width:100px;right:-8px;top:-44px;transform:rotate(12deg)}
-.tree-left{width:105px;height:145px;left:-86px;bottom:-5px}
-.tree-right{width:105px;height:145px;right:-85px;bottom:-2px;transform:scaleX(-1)}
-.deer{width:120px;height:120px;left:-106px;bottom:81px;transform:rotate(-5deg)}
-.present{width:75px;right:-62px;bottom:112px;transform:rotate(7deg)}
-.replay{position:absolute;z-index:6;bottom:max(10px,env(safe-area-inset-bottom));right:14px;border:1px solid #f9ecd2b3;color:#fff;background:#244637d9;padding:8px 13px;border-radius:30px;font-size:13px;backdrop-filter:blur(4px)}
-/* Paper remains a readable inner scroll on compact phones, not a page that pans horizontally. */
-@media(max-width:780px){
- #letterScene{padding:24px 10px}
- .scroll-wrap{width:min(610px,calc(100vw - 34px));height:min(730px,calc(100dvh - 96px));max-height:calc(100dvh - 96px)}
- .paper{margin:0 9px;padding:24px clamp(16px,5vw,28px) 17px;max-height:none}
- .letter-head{padding-bottom:13px}
- .letter-body{max-height:none}
- .tree-left{width:55px;height:79px;left:-21px;bottom:-17px}
- .tree-right{width:55px;height:79px;right:-21px;bottom:-17px}
- .deer{width:61px;height:65px;left:-24px;bottom:49px}
- .present{width:43px;right:-19px;bottom:60px}
- .holly{width:64px;left:-3px;top:-25px;height:51px}
- .hat{width:70px;right:-3px;top:-35px}
- .corner-label{display:none}
- .replay{font-size:12px}
-}
-@media(max-height:545px) and (orientation:landscape){.scroll-wrap{height:calc(100dvh - 42px);max-height:calc(100dvh - 42px)}.paper{padding-top:13px;padding-bottom:9px;max-height:none}.letter-head h1{font-size:27px}.letter-head .sub{margin:5px 0}.letter-head{padding-bottom:8px}.letter-body{max-height:none;padding-top:10px}.footer,.decor.deer,.decor.present{display:none}.replay{bottom:5px}}
-@media(prefers-reduced-motion:reduce){.flake{animation:none}.scroll-wrap,#flash.reveal{transition:none}}
+main{position:fixed;inset:0;isolation:isolate;display:grid;place-items:center;overflow:hidden}
+main::before{content:"";position:absolute;inset:-25px;z-index:-2;background:var(--picture) center center/cover no-repeat;filter:blur(27px);transform:scale(1.05)}
+main::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6e94c328 0%,transparent 40%,#fff8 100%);z-index:-1;pointer-events:none}
+#picture{height:100%;height:100dvh;width:100%;object-fit:contain;display:block;user-select:none;pointer-events:none}
+#returnButton,#soundButton,#retryButton{position:absolute;z-index:3;bottom:max(18px, env(safe-area-inset-bottom));border:1px solid #8e4a36;box-shadow:0 4px 0 #65322435,0 5px 16px #25374725;color:#fff7e7;background:var(--red);font:700 clamp(13px,3.6vw,16px)/1.45 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;border-radius:999px;cursor:pointer;padding:13px 18px;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:transform .15s,background .15s}
+#returnButton{right:max(17px,env(safe-area-inset-right))}
+#returnButton:hover,#retryButton:hover{background:#943832}
+#returnButton:active,#retryButton:active{transform:translateY(2px)}
+#soundButton{left:max(12px,env(safe-area-inset-left));border-color:#b3946c;background:#fff2d5ed;color:var(--ink);font-size:12px;padding:11px 13px}
+#retryButton{left:50%;bottom:12vh;transform:translateX(-50%)}
+button:focus-visible{outline:3px solid #fff1aa;outline-offset:4px}
+#videoLayer{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:var(--sky);isolation:isolate;opacity:0;transition:opacity .28s ease-in}
+#videoLayer::before{content:"";position:absolute;inset:-25px;z-index:-1;background:var(--picture) center/cover;filter:blur(28px);transform:scale(1.05)}
+#videoLayer.playing{opacity:1}
+#videoStage{position:relative;width:min(100vw,80dvh);aspect-ratio:4/5;max-height:100dvh;container-type:inline-size}
+#closingVideo{width:100%;height:100%;object-fit:contain;display:block}
+#dialogue{position:absolute;inset:0;pointer-events:none;z-index:5}
+.bubble{position:absolute;bottom:62.5%;background:#fff9e9;color:#4f372b;border:2px solid #684933;border-radius:18px;padding:clamp(10px,2.2cqw,17px) clamp(11px,2.7cqw,20px);font-size:clamp(14px,3.1cqw,23px);font-weight:750;line-height:1.48;box-shadow:0 4px 0 #4c332c24,0 5px 16px #332b2022;text-align:center;white-space:normal;transform-origin:var(--tail) bottom}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:var(--tail);width:21px;height:21px;background:#fff9e9;transform:translateX(-50%) rotate(45deg);border-right:2px solid #684933;border-bottom:2px solid #684933}
+#bearBubble{left:4%;width:55%;--tail:37%}
+#rabbitBubble{left:4%;width:92%;--tail:79%}
+.bubble.pop{animation:bubbleIn .33s cubic-bezier(.2,1.55,.55,1) both}
+@keyframes bubbleIn{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+#giftButton{position:absolute;bottom:2.3%;left:50%;width:clamp(83px,22cqw,150px);transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;z-index:7;color:#663d30;pointer-events:auto;font:800 clamp(12px,2.7cqw,17px)/1.2 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+#giftButton svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 5px 5px #583a333a)}
+#giftButton span{display:inline-block;margin-top:3px;padding:5px 11px;border-radius:99px;background:#fff5dc;border:1px solid #bc8657;white-space:nowrap}
+#giftButton.show{animation:giftIn .52s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes giftIn{from{opacity:0;transform:translateX(-50%) scale(.35) translateY(20px)}to{opacity:1;transform:translateX(-50%) scale(1) translateY(0)}}
+#giftButton:focus-visible{outline:3px solid #b87a3c;outline-offset:5px;border-radius:16px}
+#giftButton:not(:disabled):hover svg{transform:translateY(-5px);transition:transform .18s ease}
+#giftBox .gift-lid,#giftBox .paper-left,#giftBox .paper-right,#giftBox .ribbon,#giftBox .light{transform-box:fill-box;transform-origin:center}
+#giftBox .light{opacity:0;transform:scale(.1)}
+#giftButton.unwrapping{cursor:default}
+#giftButton.unwrapping .gift-lid{animation:liftLid .85s cubic-bezier(.2,.75,.2,1) forwards}
+#giftButton.unwrapping .paper-left{animation:unwrapLeft .8s ease .14s forwards}
+#giftButton.unwrapping .paper-right{animation:unwrapRight .8s ease .14s forwards}
+#giftButton.unwrapping .ribbon{animation:releaseRibbon .7s ease forwards}
+#giftButton.unwrapping .light{animation:shine .85s ease .12s forwards}
+#giftButton.unwrapping span{opacity:0;transition:opacity .2s}
+@keyframes liftLid{to{transform:translate(17px,-51px) rotate(28deg);opacity:0}}
+@keyframes unwrapLeft{to{transform:translate(-48px,10px) rotate(-35deg);opacity:0}}
+@keyframes unwrapRight{to{transform:translate(48px,10px) rotate(35deg);opacity:0}}
+@keyframes releaseRibbon{to{transform:translateY(30px) scaleY(.2);opacity:0}}
+@keyframes shine{25%{opacity:1}to{opacity:1;transform:scale(3.4)}}
+#giftReveal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#fffced 0%,#f8e4bb 66%,#dfbb83 100%);opacity:0;transition:opacity .5s ease;overflow:auto}
+#giftReveal.open{opacity:1}
+#giftReveal{align-items:start;justify-items:center;padding:clamp(15px,4vh,38px) 16px;overscroll-behavior:contain}
+#giftReveal .gift-card{width:min(590px,100%);margin:auto 0;padding:clamp(19px,4.5vw,37px);border-radius:18px}
+.gift-photo{margin:21px auto 23px;display:grid;place-items:center}
+.gift-photo img{display:block;width:min(100%,345px);max-height:min(45dvh,420px);object-fit:contain;border:5px solid #fff9ea;border-radius:11px;box-shadow:0 5px 18px #704a2e43;background:#e6cda7}
+.perfume-letter{text-align:left;border-top:1px solid #c6a16b65;padding-top:18px;color:#594536}
+.perfume-letter p{font-size:clamp(15px,3.9vw,18px);line-height:1.9;margin:0 0 17px}
+.perfume-letter .english{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:#245544}
+.perfume-letter .signoff{text-align:right;color:#a63c37;font-weight:750;margin:22px 0}
+.buy-together{display:inline-flex;align-items:center;justify-content:center;max-width:100%;text-decoration:none;background:#a7433a;color:#fff7e7;border:1px solid #86312c;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:750;box-shadow:0 4px 0 #763a3060;transition:background .15s,transform .15s}
+.buy-together:hover{background:#91392f;transform:translateY(-1px)}
+.buy-together:focus-visible{outline:3px solid #d9a75b;outline-offset:4px}
+.buy-label{font-size:12px!important;color:#89694c;margin:11px 0 0!important}
+
+.gift-card{width:min(550px,100%);padding:clamp(25px,6vw,48px) 24px;border:2px solid #bb935c;border-radius:22px;box-shadow:0 12px 40px #704a2e26;background:linear-gradient(145deg,#fff9e8,#fae7bd);color:#704734}
+.gift-card .tag{color:#a43e37;font-size:13px;font-weight:800;letter-spacing:.13em;margin-bottom:16px}
+.gift-card h1{font-size:clamp(27px,6vw,42px);color:#245544;margin:0 0 14px;line-height:1.25}
+.gift-card p{font-size:clamp(16px,4.1vw,21px);line-height:1.7;margin:8px 0}
+.gift-card .ornament{font-size:42px;color:#b24a40;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){.bubble.pop,#giftButton.show{animation:none}#giftButton.unwrapping .gift-lid,#giftButton.unwrapping .paper-left,#giftButton.unwrapping .paper-right,#giftButton.unwrapping .ribbon,#giftButton.unwrapping .light{animation-duration:.01ms}#giftReveal{transition:none}}
+
+#hint{position:absolute;left:50%;bottom:85px;transform:translateX(-50%);z-index:5;color:#614330;font-size:13px;background:#fff5e5;padding:8px 12px;border-radius:9px;max-width:90vw;text-align:center}
+@media(max-width:370px){#returnButton{font-size:12px;padding:12px}#soundButton{font-size:11px;padding:10px;left:8px}}
+@media(prefers-reduced-motion:reduce){#videoLayer{transition:none}button{transition:none}}
 </style>
 </head>
 <body>
-<!-- REUSABLE ILLUSTRATIONS: all inline, so the page works offline. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
-<defs>
-<symbol id="treeArt" viewBox="0 0 100 145">
- <g stroke="#374c3e" stroke-width="2.7" stroke-linejoin="round">
- <path d="M43 121h14v17H43z" fill="#a6744c"/>
- <path d="M50 14Q36 40 24 49h13Q26 68 14 79h16Q18 99 5 111q44 17 90 0Q81 99 69 79h17Q73 68 62 49h13Q61 37 50 14Z" fill="#4f8767"/>
- <path d="M50 14q-12 27-27 35l14 1q13 4 25-1h13Q60 37 50 14Z" fill="#eaf5ed" stroke="none"/>
- <path d="M16 82q31 7 67 0M10 111q42 11 80 0" stroke="#e6eae3" stroke-width="4" fill="none" stroke-linecap="round"/>
- <path d="M50 4l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#f4ca7e" stroke="#9f794d" stroke-width="1.5"/>
- <g stroke="#fff5d4" stroke-width="1.2"><circle cx="34" cy="64" r="4" fill="#cd6859"/><circle cx="62" cy="65" r="4" fill="#f2cc79"/><circle cx="42" cy="98" r="4.5" fill="#e6a951"/><circle cx="67" cy="101" r="4.5" fill="#c85b51"/><circle cx="23" cy="99" r="4" fill="#d86d56"/></g>
- </g>
-</symbol>
-<symbol id="deerArt" viewBox="0 0 120 120">
- <g stroke="#5e4532" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
- <path d="M34 36q-8-9-9-22m9 22-15-11m20 12q1-17 8-26m32 25q9-11 10-23m-10 23 15-9m-20 9q-1-17-8-26" fill="none" stroke="#86613c" stroke-width="4"/>
- <path d="M37 44Q16 26 14 42q0 17 22 19m47-17q20-18 23-2 1 17-22 19" fill="#b88a58"/>
- <path d="M39 79q-14 9-13 25 19 9 65 1 1-17-14-27" fill="#b88a58"/>
- <path d="M31 49Q43 33 61 35q22 1 32 20 12 30-31 39-43-8-31-45Z" fill="#c2925e"/>
- <ellipse cx="48" cy="66" rx="4" ry="5" fill="#49372c" stroke="none"/><ellipse cx="75" cy="66" rx="4" ry="5" fill="#49372c" stroke="none"/>
- <ellipse cx="61" cy="78" rx="12" ry="8" fill="#d94e46" stroke="#984038"/>
- <path d="M39 97q20 6 42 0l3 10q-24 8-48-1Z" fill="#b94d43"/>
- <path d="M76 105l10 13 15-8-15-12Z" fill="#a83e36"/>
- </g>
-</symbol>
-<symbol id="hatArt" viewBox="0 0 100 75">
- <g stroke="#813f35" stroke-width="2.6" stroke-linejoin="round">
- <path d="M18 54Q20 10 57 11q14 1 28 22L70 32Q60 23 55 36L69 61Z" fill="#c64b43"/>
- <path d="M14 51q28 4 52 9 5 1 5 8-12 7-58-2-5-6 1-15Z" fill="#fff8e6" stroke="#c1a98a"/>
- <circle cx="84" cy="33" r="10" fill="#fff9eb" stroke="#c1a98a"/>
- </g>
-</symbol>
-<symbol id="hollyArt" viewBox="0 0 92 62">
- <g stroke="#31583f" stroke-width="2" stroke-linejoin="round">
- <path d="M46 43Q13 40 6 12q10 6 16 0 2 10 12 7-2 7 7 9Z" fill="#387550"/>
- <path d="M48 43Q54 7 86 5q-7 8-2 15-10 0-11 10-9-2-13 8Z" fill="#51885b"/>
- <path d="M8 14L45 41 84 7" stroke="#9bc08c" fill="none"/>
- <g fill="#bf4c45" stroke="#8f3c37"><circle cx="40" cy="42" r="7"/><circle cx="52" cy="43" r="7"/><circle cx="46" cy="52" r="7"/></g>
- </g>
-</symbol>
-<symbol id="giftArt" viewBox="0 0 80 80">
- <g stroke="#7b4234" stroke-width="2.3" stroke-linejoin="round">
- <path d="M10 32h59v39H10z" fill="#c75b4a"/><path d="M7 24h65v13H7z" fill="#d96d57"/>
- <path d="M34 24h11v47H34z" fill="#eccc89" stroke="#b79052"/>
- <path d="M40 24q-30-2-23-15 15-9 23 15m0 0q31-4 25-15-14-9-25 15" fill="none" stroke="#dbab64" stroke-width="5"/>
- </g>
-</symbol>
-</defs>
-</svg>
-
-<section id="letterScene" hidden aria-label="Christmas letter">
-  <div class="snowfall" id="snow" aria-hidden="true"></div>
-  <span class="corner-label" aria-hidden="true">마음 우체국 · 2026</span>
-  <main class="scroll-wrap" id="scrollWrap">
-    <svg class="decor holly" aria-hidden="true"><use href="#hollyArt"/></svg>
-    <svg class="decor hat" aria-hidden="true"><use href="#hatArt"/></svg>
-    <svg class="decor tree-left" aria-hidden="true"><use href="#treeArt"/></svg>
-    <svg class="decor tree-right" aria-hidden="true"><use href="#treeArt"/></svg>
-    <svg class="decor deer" aria-hidden="true"><use href="#deerArt"/></svg>
-    <svg class="decor present" aria-hidden="true" viewBox="0 0 80 80"><use href="#giftArt"/></svg>
-    <div class="roller top" aria-hidden="true"></div>
-    <article class="paper">
-      <header class="letter-head">
-        <p class="eyebrow">Christmas Day · 2026</p>
-        <h1 id="letterTitle" tabindex="-1">To the Love of My Life</h1>
-        <p class="sub">토끼공주님에게</p>
-      </header>
-      <!-- =========================================================
-           EDIT YOUR LETTER HERE. Add or replace <p> paragraphs.
-           The inside of the parchment automatically scrolls for long letters.
-           ========================================================= -->
-      <div class="letter-body" id="letterBody" tabindex="0" aria-label="Letter text">
-        <p class="greeting">토끼공주님, 메리 크리스마스! 🎄</p>
-        <p class="placeholder">여기에 편지 내용을 적어 주세요.</p>
-        <p class="signature">사랑을 담아, 왕곰돌이 ♥</p>
-      </div>
-      <footer class="footer" aria-hidden="true">
-        <span>With all my love</span><span class="icon-heart">♥</span>
-      </footer>
-    </article>
-    <div class="roller bottom" aria-hidden="true"></div>
-    <div class="seal" aria-hidden="true">♥</div>
-  </main>
-  <button class="replay" id="replay">다시 보기 · Replay intro</button>
-</section>
-
-<section id="intro" aria-label="Christmas post office introduction">
-  <video id="introVideo" preload="auto" playsinline disablepictureinpicture aria-label="Christmas bear and rabbit introduction"></video>
-  <div class="intro-tools" id="introTools" hidden>
-    <button class="small-btn" id="soundButton" aria-label="Mute soundtrack">Sound on</button>
-    <button class="small-btn" id="skipButton">Skip intro</button>
-  </div>
-  <div id="gate" hidden>
-    <div class="gate-card">
-      <small>마음 우체국 · CHRISTMAS</small>
-      <h1>A letter for you</h1>
-      <p>토끼공주님을 위한 크리스마스 편지<br>Tap to enter with sound.</p>
-      <button id="startButton" class="primary">편지 열기 · Open letter</button>
+<main id="postOffice">
+  <img id="picture" alt="눈 내리는 마음 우체국">
+  <button type="button" id="returnButton">마음의 우체국으로 돌아가기</button>
+  <button type="button" id="soundButton" hidden aria-label="배경 음악 켜기">♫ 음악 켜기</button>
+  <p id="hint" role="status" hidden></p>
+</main>
+<div id="videoLayer" hidden>
+  <div id="videoStage">
+    <video id="closingVideo" preload="auto" playsinline disablepictureinpicture aria-label="마음 우체국 돌아가는 영상"></video>
+    <div id="dialogue" aria-live="polite" aria-atomic="true">
+      <div id="bearBubble" class="bubble" hidden>공주님, 어서 오세요!<br>즐거우셨나요?</div>
+      <div id="rabbitBubble" class="bubble" hidden>다행이네요! 즐거운 추억 여행을 마쳤으니, 이제 왕곰돌이님이 준비한 마지막 선물을 드릴 시간이랍니다.<br>준비되셨나요?</div>
     </div>
+    <button type="button" id="giftButton" hidden aria-label="마지막 크리스마스 선물 열기">
+      <svg id="giftBox" viewBox="0 0 160 151" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="giftRed" x2="1" y2="1"><stop offset="0" stop-color="#e38670"/><stop offset="1" stop-color="#c94e48"/></linearGradient><linearGradient id="giftGold" x2="1" y2="1"><stop offset="0" stop-color="#fff1ba"/><stop offset="1" stop-color="#e8bd70"/></linearGradient><radialGradient id="giftlight"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff2c4"/><stop offset="1" stop-color="#ffe6ac" stop-opacity="0"/></radialGradient></defs>
+        <circle class="light" cx="80" cy="96" r="54" fill="url(#giftlight)"/>
+        <g stroke="#7b443a" stroke-width="3" stroke-linejoin="round">
+          <path class="paper-left" d="M19 56h61v82H25q-6 0-6-7Z" fill="url(#giftRed)"/>
+          <path class="paper-right" d="M80 56h61v75q0 7-6 7H80Z" fill="url(#giftRed)"/>
+          <g class="ribbon" stroke="#bf9255" fill="url(#giftGold)">
+            <path d="M68 58h24v80H68Z"/><path d="M19 91h122v19H19Z"/>
+          </g>
+          <g class="gift-lid">
+            <rect x="11" y="35" width="138" height="30" rx="6" fill="#da6155"/>
+            <path d="M68 35h24v30H68z" fill="url(#giftGold)" stroke="#bf9255"/>
+            <path d="M80 34Q34 37 37 14q18-19 43 20M80 34q47 3 43-20-18-19-43 20" fill="#f9dfa2" stroke="#bd8750" stroke-width="3.5"/>
+            <path d="M77 36 59 53l21-4 15 5-13-18" fill="#e6ba6c" stroke="#bd8750"/>
+            <ellipse cx="80" cy="34" rx="10" ry="8" fill="#f8d68d" stroke="#bd8750"/>
+          </g>
+        </g>
+      </svg>
+      <span>선물 열기</span>
+    </button>
+    <button type="button" id="retryButton" hidden>영상 재생</button>
+  </div>
+</div>
+<section id="giftReveal" hidden aria-label="마지막 선물">
+  <div class="gift-card" id="giftContent">
+    <!-- EDIT YOUR FINAL SURPRISE HERE, or set PRESENT_CONFIG.giftPage above. -->
+    <div class="tag">왕곰돌이님의 마지막 선물</div>
+    <h1 tabindex="-1" id="giftTitle">토끼공주님에게 ♥</h1>
+    <figure class="gift-photo">
+      <img id="perfumePhoto" src="assets/present-perfume.png" alt="등촌에서 함께 보았던 향수 사진">
+    </figure>
+    <article class="perfume-letter" aria-label="마지막 선물 편지">
+      <p>올여름 등촌에서 끼가 이 향수를 보고 너무 갖고 싶어 하는 표정을 봤어요. 그래서 꼭 선물해 주겠다고 마음먹고 이제야 끼한테 줍니다 :)</p>
+      <p class="english">Thank you for another great year, baby.</p>
+      <p>비록 곰은 냄새를 못 맡지만, 이걸로 끼가 행복해하고 웃는 모습만 봐도 곰은 너무 행복해요 :)</p>
+      <p class="signoff">사랑해, 토깽아 ❤️</p>
+    </article>
+    <a class="buy-together" href="https://kor.lottedfs.com/kr/display/brand?dispShopNo=10018899&amp;hUa=&amp;hApp=N&amp;hAppVer=&amp;hAsApp=N&amp;hAcclang=en-US&amp;hCountry=KR&amp;hRef=_" target="_blank" rel="noopener noreferrer">우리 같이 향수 사러 가기</a>
+    <p class="buy-label">롯데면세점에서 함께 구매하기</p>
   </div>
 </section>
-<div id="flash" aria-hidden="true"></div>
+<audio id="music" preload="auto" loop playsinline></audio>
 <script>
 (() => {
   "use strict";
-  // Media is local. For deployment, keep the assets folder next to this file.
-  const ASSETS = { intro: "assets/intro.mp4", background: "assets/background.png", poster: "assets/poster.jpg" };
-  const video = document.getElementById("introVideo");
-  const intro = document.getElementById("intro");
-  const gate = document.getElementById("gate");
-  const tools = document.getElementById("introTools");
-  const scene = document.getElementById("letterScene");
-  const flash = document.getElementById("flash");
-  const sound = document.getElementById("soundButton");
-  const start = document.getElementById("startButton");
-  const title = document.getElementById("letterTitle");
-  let state = "intro", animationFrame = 0, transitionTimeout = 0, attempt = 0;
-  function mediaObjectUrl(src) {
-    if (!src.startsWith("data:video/")) return src;
-    const [header, encoded] = src.split(",");
-    const raw = atob(encoded); const bytes = new Uint8Array(raw.length);
-    for (let i=0; i<raw.length; i++) bytes[i]=raw.charCodeAt(i);
-    return URL.createObjectURL(new Blob([bytes], {type:header.slice(5,header.indexOf(";"))}));
+  /* Media paths are relative to this HTML file. */
+  const ASSETS = {
+    picture: "assets/present-background.png",
+    music: "assets/present-music.wav",
+    video: "assets/present-exit.mp4"
+  };
+  const $=id=>document.getElementById(id);
+  const picture=$("picture"), localMusic=$("music"), video=$("closingVideo"), layer=$("videoLayer"), button=$("returnButton"), sound=$("soundButton"), retry=$("retryButton"), hint=$("hint");
+  // A same-origin parent/root shell can keep this player alive across page views.
+  let music=localMusic;
+  if(PRESENT_CONFIG.sharedMusicId){
+    try{
+      const root=document.getElementById(PRESENT_CONFIG.sharedMusicId);
+      const parentPlayer=window.parent && window.parent!==window ? window.parent.document.getElementById(PRESENT_CONFIG.sharedMusicId) : null;
+      const existing=root||parentPlayer;
+      if(existing && typeof existing.play==="function" && typeof existing.pause==="function") music=existing;
+    }catch(_){ /* Standalone file or cross-origin frame: use embedded audio. */ }
   }
-  document.documentElement.style.setProperty("--background", 'url("' + ASSETS.background + '")');
-  video.poster = ASSETS.poster;
-  video.src = mediaObjectUrl(ASSETS.intro);
-  // One native video, never looped: the white ending reveals the letter.
-  video.loop = false;
-  function updateSound() {
-    sound.textContent = video.muted ? "Sound off" : "Sound on";
-    sound.setAttribute("aria-label", video.muted ? "Unmute soundtrack" : "Mute soundtrack");
+  let state="picture", musicAttempt=0;
+  function localMedia(src){
+    if(!src.startsWith("data:")) return src;
+    const comma=src.indexOf(","),mime=src.substring(5,src.indexOf(";")),raw=atob(src.substring(comma+1)),bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes],{type:mime}));
   }
-  function flashFrame() {
-    if (state !== "intro") return;
-    if (Number.isFinite(video.duration) && video.duration>0) {
-      // The approved video reaches pure white just before its own end.
-      const startAt = Math.max(0, video.duration - .68);
-      const opacity = Math.min(1,Math.max(0,(video.currentTime-startAt)/.28));
-      flash.style.opacity=String(opacity*opacity*(3-2*opacity));
-    }
-    animationFrame=requestAnimationFrame(flashFrame);
+  picture.src=ASSETS.picture;
+  document.documentElement.style.setProperty("--picture",'url("'+ASSETS.picture+'")');
+  if(music===localMusic) music.src=localMedia(ASSETS.music);
+  music.loop=true;
+  music.pause();
+  try{music.currentTime=0;}catch(_){}
+  music.muted=false; music.volume=1; // Stay silent until Return is clicked.
+  video.src=PRESENT_CONFIG.videoOverride || localMedia(ASSETS.video);
+  video.loop=false;
+  // The same music continues under the video without doubling its embedded soundtrack.
+  video.muted=true;
+  // Only the return button starts the music. No page-load or global-click autoplay.
+  sound.hidden=true;
+  function playMusic(){
+    if(state==="picture" || state==="revealed") return;
+    if(music.paused) music.play().catch(()=>{
+      if(state==="video"){
+        video.muted=false;
+        if(video.paused) video.play().catch(failedVideo);
+      }
+    });
   }
-  function revealLetter() {
-    if (state!=="intro") return;
-    state="letter";
-    ++attempt;
-    cancelAnimationFrame(animationFrame);
-    video.pause(); gate.hidden=true; tools.hidden=true;
-    flash.classList.remove("reveal");
-    flash.style.opacity="1";
-    scene.hidden=false;
-    intro.hidden=true;
-    // Wait a frame so the actual white frame bridges the two surfaces.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      scene.classList.add("open");
-      flash.classList.add("reveal");
-      flash.style.opacity="0";
-      title.focus({preventScroll:true});
-    }));
+  function failedVideo(){
+    if(state!=="video")return;
+    retry.hidden=false;
   }
-  async function playIntro(reset) {
-    const token=++attempt;
-    if(reset) { try { video.currentTime=0; } catch(_){} }
-    try {
-      await video.play();
-      if (state !== "intro" || token!==attempt) return;
-      gate.hidden=true; tools.hidden=false;
-      cancelAnimationFrame(animationFrame); flashFrame();
-    } catch(error) {
-      if(state !== "intro" || token!==attempt) return;
-      // Browsers frequently block sound-on autoplay. A single tap unlocks it.
-      gate.hidden=false; tools.hidden=true;
-      start.focus({preventScroll:true});
-    }
+  async function playVideo(){
+    try{await video.play();retry.hidden=true;}
+    catch(error){failedVideo();}
   }
-  start.addEventListener("click", () => { video.muted=false; updateSound(); playIntro(true); });
-  sound.addEventListener("click",()=>{video.muted=!video.muted;updateSound();});
-  document.getElementById("skipButton").addEventListener("click", revealLetter);
-  video.addEventListener("ended", revealLetter);
-  video.addEventListener("error", ()=>{
-    if(state==="intro"){gate.hidden=false;start.textContent="Open letter";start.onclick=revealLetter;}
+  button.addEventListener("click",()=>{
+    if(state!=="picture")return;
+    state="video";
+    button.disabled=true;hint.hidden=true;sound.hidden=true;layer.hidden=false;
+    // Allow iOS/Chrome to play both media from the same trusted tap.
+    ++musicAttempt; // begin the closing scene
+    try{video.currentTime=0;}catch(_){}
+    video.muted=true;
+    // If the background audio fails, use the included video's soundtrack instead.
+    playMusic();
+    requestAnimationFrame(()=>layer.classList.add("playing"));
+    playVideo();
   });
-  document.getElementById("replay").addEventListener("click", () => {
-    state="intro"; clearTimeout(transitionTimeout);
-    scene.classList.remove("open");scene.hidden=true;intro.hidden=false;
-    flash.classList.remove("reveal");flash.style.opacity="0";
-    gate.hidden=true;tools.hidden=true;video.muted=false;updateSound();playIntro(true);
+  retry.addEventListener("click",()=>{if(state==="video"){playMusic();playVideo();}});
+  video.addEventListener("error",()=>{
+    if(state!=="video")return;
+    layer.hidden=true;layer.classList.remove("playing");retry.hidden=true;state="picture";button.disabled=false;music.pause();try{music.currentTime=0;}catch(_){}
+    hint.textContent="영상 파일을 열 수 없어요. 다시 시도해 주세요.";hint.hidden=false;
   });
-  // Snow positioned deterministically, so the composition is stable across reloads.
-  const snow=document.getElementById("snow");
-  for(let i=0;i<36;i++){
-    const f=document.createElement("i"); f.className="flake";
-    f.style.cssText="--x:"+((i*37+13)%100)+"%;--s:"+(2+(i*7)%5)+"px;--o:"+(0.36+(i%5)*.12)+";--t:"+(9+(i*3)%11)+"s;--d:"+( -(i*7)%18 )+"s;--dx:"+((i*23)%100-50)+"px";
-    snow.append(f);
-  }
-  updateSound();
-  playIntro(false);
+  const bearBubble=$("bearBubble"),rabbitBubble=$("rabbitBubble"),gift=$("giftButton"),reveal=$("giftReveal");
+  function showBubble(el){el.hidden=false;el.classList.add("pop");}
+  video.addEventListener("ended",()=>{
+    if(state!=="video")return;
+    // Hold the final indoor frame: bear speaks first, rabbit responds.
+    state="dialogue";retry.hidden=true;video.pause();
+    window.dispatchEvent(new CustomEvent("present:video-ended"));
+    showBubble(bearBubble);
+    setTimeout(()=>{
+      if(state!=="dialogue")return;
+      bearBubble.hidden=true;showBubble(rabbitBubble);
+      setTimeout(()=>{
+        if(state!=="dialogue")return;
+        state="giftReady";gift.hidden=false;gift.classList.add("show");
+      },4500);
+    },2700);
+  });
+  gift.addEventListener("click",()=>{
+    if(state!=="giftReady")return;
+    state="unwrapping";gift.disabled=true;gift.classList.add("unwrapping");rabbitBubble.hidden=true;
+    // Play through the gift unwrapping, then stop audio when the letter appears.
+    setTimeout(()=>{
+      state="revealed"; ++musicAttempt; music.pause(); video.pause();
+      window.dispatchEvent(new CustomEvent("present:gift-opened"));
+      if(PRESENT_CONFIG.giftPage){window.location.href=PRESENT_CONFIG.giftPage;return;}
+      reveal.hidden=false;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        reveal.classList.add("open");$("giftTitle").focus({preventScroll:true});
+      }));
+    },1050);
+  });
+  // Playback begins only on returnButton click.
 })();
 </script>
 </body>
