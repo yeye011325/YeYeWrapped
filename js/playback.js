@@ -195,7 +195,6 @@ const tracks={
 };
 const soundtrack=new Audio();
 let trackName='';
-let introVisited=false;
 const levels=new Map([[7,75]]);
 let characterPlay=null;
 const levelKey=()=>trackGroup(index)?.[0]??index+1;
@@ -259,9 +258,6 @@ function syncSoundtrack(){
       available=!session.finished&&session.turn<games[i].length;
       if(!available) stopSoundtrack();
       else if(trackName!==name) startTrack(name);
-    } else if(name==='year-tail'){
-      if(!introVisited) startTrack(name);
-      introVisited=true;
     } else if(trackName!==name) startTrack(name);
   }
   $('musicControls').hidden=!available;

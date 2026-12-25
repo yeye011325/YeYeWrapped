@@ -277,6 +277,5 @@ try {
 } catch { /* Start on the cover if the parent is isolated. */ }
 const requestedSlide=Number(new URLSearchParams(location.search).get('slide'));
 if(Number.isInteger(requestedSlide)&&requestedSlide>=1&&requestedSlide<=slides.length) openingPage=requestedSlide-1;
-if(openingPage) introVisited=true;
 show(openingPage);
 
