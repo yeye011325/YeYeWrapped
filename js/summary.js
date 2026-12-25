@@ -1117,6 +1117,10 @@ const wrappedData = {
           "values": [
             20,
             53
+          ],
+          "stickers": [
+            "4447032-010",
+            "4447033-010"
           ]
         },
         {
@@ -1125,6 +1129,10 @@ const wrappedData = {
           "values": [
             632,
             230
+          ],
+          "stickers": [
+            "4449150-012",
+            "4449151-012"
           ]
         },
         {
@@ -1133,6 +1141,10 @@ const wrappedData = {
           "values": [
             19,
             18
+          ],
+          "stickers": [
+            "4448599-005",
+            "4448598-005"
           ]
         },
         {
@@ -1141,6 +1153,10 @@ const wrappedData = {
           "values": [
             52,
             100
+          ],
+          "stickers": [
+            "4447032-009",
+            "4447033-009"
           ]
         },
         {
@@ -1149,6 +1165,10 @@ const wrappedData = {
           "values": [
             66,
             76
+          ],
+          "stickers": [
+            "4447032-015",
+            "4447033-015"
           ]
         },
         {
@@ -1157,6 +1177,10 @@ const wrappedData = {
           "values": [
             147,
             28
+          ],
+          "stickers": [
+            "4449150-009",
+            "4449151-009"
           ]
         },
         {
@@ -1165,6 +1189,10 @@ const wrappedData = {
           "values": [
             151,
             227
+          ],
+          "stickers": [
+            "4449150-008",
+            "4449151-008"
           ]
         },
         {
@@ -1173,6 +1201,10 @@ const wrappedData = {
           "values": [
             21,
             16
+          ],
+          "stickers": [
+            "4447032-019",
+            "4447033-019"
           ]
         },
         {
@@ -1181,6 +1213,10 @@ const wrappedData = {
           "values": [
             622,
             440
+          ],
+          "stickers": [
+            "4442708-022",
+            "4442707-022"
           ]
         }
       ]
@@ -4215,6 +4251,116 @@ const wrappedData = {
         "frames": 20,
         "loopOffset": 42,
         "path": "stickers/4449151-008.webp"
+      }
+    },
+    "4449150-012": {
+      "src": "stickers/4449150-012.png",
+      "label": "Smol Precious Bearzzing",
+      "motion": {
+        "ms": 2400,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4449150-012.webp"
+      }
+    },
+    "4449151-012": {
+      "src": "stickers/4449151-012.png",
+      "label": "Smol Precious Rabbitzzing",
+      "motion": {
+        "ms": 2400,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4449151-012.webp"
+      }
+    },
+    "4448598-005": {
+      "src": "stickers/4448598-005.png",
+      "label": "Sweet Heartbeat Rabbitzzing",
+      "motion": {
+        "ms": 2280,
+        "frames": 19,
+        "loopOffset": 42,
+        "path": "stickers/4448598-005.webp"
+      }
+    },
+    "4447032-009": {
+      "src": "stickers/4447032-009.png",
+      "label": "Squishy Love Bearzzing",
+      "motion": {
+        "ms": 1600,
+        "frames": 20,
+        "loopOffset": 42,
+        "path": "stickers/4447032-009.webp"
+      }
+    },
+    "4447033-009": {
+      "src": "stickers/4447033-009.png",
+      "label": "Squishy Love Rabbitzzing",
+      "motion": {
+        "ms": 2400,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4447033-009.webp"
+      }
+    },
+    "4447032-015": {
+      "src": "stickers/4447032-015.png",
+      "label": "Squishy Love Bearzzing",
+      "motion": {
+        "ms": 1680,
+        "frames": 21,
+        "loopOffset": 42,
+        "path": "stickers/4447032-015.webp"
+      }
+    },
+    "4447033-015": {
+      "src": "stickers/4447033-015.png",
+      "label": "Squishy Love Rabbitzzing",
+      "motion": {
+        "ms": 1960,
+        "frames": 14,
+        "loopOffset": 42,
+        "path": "stickers/4447033-015.webp"
+      }
+    },
+    "4449150-009": {
+      "src": "stickers/4449150-009.png",
+      "label": "Smol Precious Bearzzing",
+      "motion": {
+        "ms": 1540,
+        "frames": 14,
+        "loopOffset": 42,
+        "path": "stickers/4449150-009.webp"
+      }
+    },
+    "4449151-009": {
+      "src": "stickers/4449151-009.png",
+      "label": "Smol Precious Rabbitzzing",
+      "motion": {
+        "ms": 2640,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4449151-009.webp"
+      }
+    },
+    "4442708-022": {
+      "src": "stickers/4442708-022.png",
+      "label": "Adorable Couple Bearzzing",
+      "motion": {
+        "ms": 1680,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4442708-022.webp"
+      }
+    },
+    "4442707-022": {
+      "src": "stickers/4442707-022.png",
+      "label": "Adorable Couple Rabbitzzing",
+      "motion": {
+        "ms": 1680,
+        "frames": 24,
+        "loopOffset": 42,
+        "path": "stickers/4442707-022.webp"
       }
     }
   },

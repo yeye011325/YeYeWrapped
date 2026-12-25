@@ -65,7 +65,15 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
 .ranks .accentSticker{width:min(7vw,11vh)}
 .sushi .stickerPair,.podium .stickerPair{position:absolute;inset:auto -4% -1%;justify-content:space-between;pointer-events:none}
 .sushi .accentSticker,.podium .accentSticker{width:30%;pointer-events:auto}
-.podium .stickerPair{inset:-3% -3% auto}
+.racing{grid-template-columns:38% 60%;gap:2%;width:min(90%,2100px)}
+.racing .visual{width:100%}
+.racing .podium{width:min(50%,58vh);container-type:inline-size}
+.podium .stickerPair{inset:0 -49%}
+.podium .accentSticker{width:22%}
+.podium>.emoji{font-size:32cqw}
+.podium>div:not(.stickerPair,.emoji){gap:6cqw;font-size:4cqw}
+.podium .leader b{font-size:16cqw}
+.podium .leader span{font-size:clamp(12px,4.5cqw,26px)}
 .podium .s1,.podium .s2{display:none}
 .namehero .accentSticker{width:min(9.8vw,16vh)}
 .namehero .accentSticker:last-child,.onebaby .accentSticker{rotate:6deg}
@@ -92,7 +100,9 @@ img[data-motion]:focus-visible{outline:3px solid var(--purple);outline-offset:5p
  .recap .copy,.lingo .copy,.lexicon .copy{gap:1.1dvh}
  .lingo .stickerPair,.lexicon .stickerPair{order:0}
  .recap .again{bottom:1.5dvh}
- .racing .podium .stickerPair{inset:-1% -10% auto}
+ .racing{width:95%;gap:3dvh}
+ .racing .copy{width:94%}
+ .racing .podium{width:min(51%,31dvh);gap:.4em}
 }
 .accentHeading{display:contents}
 .phoneRow{display:flex;align-items:center;width:100%;gap:2vw}

@@ -21,24 +21,16 @@
   .previewStrip>div{margin-top:.7dvh}
 }
 #games svg{overflow:visible}
-.podium,.morning,.echoes{position:relative;display:grid;width:min(100%,60vh);justify-items:center}
+.podium,.echoes{position:relative;display:grid;width:min(100%,60vh);justify-items:center}
 .podium{aspect-ratio:1;background:var(--pink);border-radius:50%;place-content:center;gap:1.5vh;box-shadow:0 9px var(--ink);border:3px solid}
 .podium>.emoji{font-size:min(12vw,19vh);line-height:1.15;rotate:-8deg}
-.podium>div:not(.stickerPair){display:flex;align-items:center;gap:min(3vw,5vh);text-align:center}
+.podium>div:not(.stickerPair,.emoji){display:flex;align-items:center;gap:min(3vw,5vh);text-align:center}
 .podium .leader span{font-weight:700}
 .podium .s2{color:var(--purple)}
 .racePicker{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .racePicker button{width:min(5.4vw,8vh);aspect-ratio:1;font-size:min(3vw,4.8vh);border-radius:50%;background:#fff8;border:2px solid transparent}
 .racePicker [aria-pressed=true]{background:var(--cream);border-color:var(--ink);box-shadow:0 4px}
 .racePicker button:focus,.lexicon .tabs button:focus,.guests .tabs button:focus{outline-offset:2px}
-.morning{width:100%;gap:2vh}
-.morning div{display:flex;gap:1.4vw;align-items:center;justify-content:flex-start;width:100%;rotate:-6deg}
-.morning div:nth-child(2){flex-direction:row-reverse;rotate:6deg}
-.morning img{width:min(40%,24vh)}
-.morning strong{font-size:min(2.4vw,4vh);letter-spacing:-.06em;border-radius:100px;background:var(--cream);border:2px solid;padding:.55em .9em;box-shadow:3px 5px}
-.morning div:nth-child(2) strong{background:var(--pink)}
-.morning .s1{top:-9%;left:78%}
-.morning .s3{bottom:0;right:90%}
 .greetings h1,.guests h1{font-weight:900;line-height:1.1}
 .lexicon .tabs{border:none;display:grid;grid-template-columns:1fr 1fr;padding:0;gap:8px}
 .lexicon .tabs button{border:2px solid var(--ink);padding:.55em .95em}
@@ -85,6 +77,18 @@
 .compact .pick{height:min(10.5vw,18vh);border-radius:1.2em}
 .compact .pick strong{font-size:min(2.7vw,4.5vh)}
 .compact .choose::after{display:none}
+.whoCard{position:relative;min-width:0;rotate:-4deg}
+.whoCard:last-child{rotate:4deg}
+.whoCard .pick{width:100%;rotate:0deg;padding:0 3% 0 46%;gap:.4vh}
+.whoCard:last-child .pick{padding:0 46% 0 3%}
+.whoCard .quizSticker{position:absolute;left:2%;top:50%;translate:0 -50%;width:44%;height:91%;object-fit:contain}
+.whoCard:last-child .quizSticker{left:auto;right:2%}
+.whoCard .pick strong{font-size:min(2.4vw,4.2vh)}
+.whoCard .quizSticker:hover{scale:1.06}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+  .whoChoices .whoCard .pick strong{font-size:min(5.2vw,3.4dvh)}
+  .whoChoices .whoCard .pick b{font-size:min(5.1vw,3.1dvh)}
+}
 .target{margin-bottom:3vh}
 .target img{height:min(15vw,21vh);filter:url(#die)}
 .target strong{display:inline-block;background:var(--ink);color:var(--cream);padding:.35em .78em;border-radius:50px;rotate:-4deg}
@@ -110,8 +114,6 @@
   .podium>.emoji{font-size:10dvh}
   .podium .leader b{font-size:4dvh}
   .racing .copy,.lexicon .copy{gap:1.3dvh}
-  .morning{width:min(82%,42dvh);gap:0}
-  .morning strong{font-size:min(5.5vw,3dvh)}
   .same h1,.quiz h1,.lexicon h1,.guests h1{font-size:min(11.5vw,6dvh)}
   .lexicon h1 br{display:none}
   .echoes{width:min(85%,40dvh);gap:1dvh}
@@ -146,3 +148,28 @@
 @media(max-width:445px){header nav{gap:2vw}}
 @media(max-width:370px){.guests .tabs button{padding:.4em .6em}.quiz .tabs button{padding:.5em .35em}}
 
+
+.greetings .copy{gap:1.9dvh}
+.greetings .morning{font-size:min(6.1vw,9.8dvh)}
+.morning span{display:flex;align-items:center;gap:.28em;white-space:nowrap}
+.morning img{width:1.32em;height:1.22em;object-fit:contain;rotate:-7deg}
+.morning span+span img{rotate:7deg;margin-left:1.02em}
+.greetingCounts{display:grid;position:relative;width:92%;gap:min(4vw,8dvh)}
+.greetingCounts strong{font-size:min(3.35vw,5.9dvh);letter-spacing:-.06em;border-radius:100px;background:var(--cream);border:3px solid;padding:.5em .85em;box-shadow:4px 6px;justify-self:start;rotate:-7deg}
+.greetingCounts strong+strong{justify-self:end;rotate:7deg;background:var(--pink)}
+.greetingCounts .s1{top:-8%;left:83%}
+.greetingCounts .s3{bottom:-4%;right:84%}
+@media(min-aspect-ratio:2/1) and (min-width:761px){
+ .greetings .copy{gap:1.45dvh}
+ .greetings .copy p{font-size:2.9dvh;max-width:42ch}
+ .greetings .leader b{font-size:8dvh}
+ .greetings .leader span,.greetings #musicNote{font-size:2.5dvh}
+ .greetings #mute{padding:.45em 1em}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .greetings .morning{font-size:min(13vw,7.3dvh)}
+ .greetings .copy{gap:1.4dvh}
+ .greetingCounts{width:min(88%,43dvh);gap:1.6dvh}
+ .greetingCounts strong{font-size:min(6vw,3.2dvh);border-width:2px;box-shadow:2px 4px}
+ .greetings #musicNote{font-size:clamp(12px,1.7dvh,16px)}
+}

@@ -8,9 +8,9 @@ From this directory, run `python -m http.server 8000 --bind 127.0.0.1`, then ope
 
 ## Customize
 
-- Wrapped opens directly from `index.html`. For the optional intro, open and edit the letter in `christmas.html`. Search for `EDIT YOUR LETTER HERE`. Replace the placeholder before sharing.
+- The Christmas intro opens first. The letter is in `index.html` and `christmas.html`. Close letter opens `wrapped.html` directly.
 - Edit `present.html` for slide 29.
-- `index.html` and `wrapped.html` load the slides from `js/` and styles from `css/`.
+- `wrapped.html` loads the slides from `js/` and styles from `css/`.
 - `js/summary.js` contains the recap data, selected phrases and artwork references.
 - `js/playback.js` assigns music by slide number in `trackGroups`. The audio files in `music/` already start at the intended offsets. Slides 10 and 22 have their own character playback.
 - Keep the relative folder layout and filename case intact.

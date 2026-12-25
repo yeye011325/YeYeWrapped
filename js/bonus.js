@@ -12,10 +12,12 @@ function registerWords() {
       `<div class="podium">${star('s1')}${star('s2')}<div class="emoji">${emoji(e)}</div><div>${leader(a,'Caleb')}<b>${delta?'vs':'='}</b>${leader(b,'예진이')}</div></div>`,'racing');
   });
   slide('곰모닝 & 끼모닝',4,()=>split(
-    headline('The morning ritual','곰모닝!<br>끼모닝!',`“굿모닝” showed up in just ${mentions('굿모닝')} message. You had two greetings of your own, and both turned up on <b>${sharedMornings} of the same days.</b>`)+
+    label('The morning ritual')+
+    `<h1 class="morning"><span>곰모닝! ${image('4442708-004','cutout')}</span><span>끼모닝! ${image('4447033-021','cutout')}</span></h1>
+    <p>“굿모닝” showed up in just ${mentions('굿모닝')} message. You had two greetings of your own, and both turned up on <b>${sharedMornings} of the same days.</b></p>`+
     leader(fmt(mentions('곰모닝')+mentions('끼모닝')),'matches for your two greetings')+
     '<audio id="song" hidden preload="auto"></audio><div class="morningMusic"><button id="mute">Mute</button><small id="musicNote" aria-live="polite"></small></div>',
-    `<div class="morning">${['곰모닝','끼모닝'].map((k,i)=>`<div>${image(i?'4447033-021':'4442708-004','cutout')}<strong>${k} <b>${mentions(k)}×</b></strong></div>`).join('')}${star('s1')}${star('s3')}</div>`,'greetings'));
+    `<div class="greetingCounts">${['곰모닝','끼모닝'].map(k=>`<strong>${k} <b>${mentions(k)}×</b></strong>`).join('')}${star('s1')}${star('s3')}</div>`,'greetings'));
   registerLanguage();
   slide('Our dictionary',5,()=>{
     const d=dictionary[topic];
@@ -93,10 +95,14 @@ function play(i) {
   const margin=Math.abs(r.values[0]-r.values[1]);
   const outcome=threshold?`${r.values[0]} ${unit} · ${choices[answer]} ${r.b}`:
     margin===1?'Just one apart!':`${margin} ${unit} apart`;
-  const buttons=choices.map((v,j)=>`<button data-pick="${j}" class="pick ${revealed?(answer===j?'won':used===j?'lost':''):''}" ${revealed?'disabled':''} aria-label="${r.kind==='sticker'&&!threshold?assets[v].label+' '+v:v}">${token(who||threshold?'word':r.kind,v)}${revealed&&!threshold?`<b>${fmt(r.values[j])}${answer===j?' ✓':''}</b>`:''}</button>`).join('');
+  const buttons=choices.map((v,j)=>{
+    const card=`<button data-pick="${j}" class="pick ${revealed?(answer===j?'won':used===j?'lost':''):''}" ${revealed?'disabled':''} aria-label="${r.kind==='sticker'&&!threshold?assets[v].label+' '+v:v}">${token(who||threshold?'word':r.kind,v)}${revealed&&!threshold?`<b>${fmt(r.values[j])}${answer===j?' ✓':''}</b>`:''}</button>`;
+    if(!who) return card;
+    return `<div class="whoCard">${card}${image(r.stickers[j],"quizSticker")}</div>`;
+  }).join('');
   return split(nav+(who?'<strong class="popQuiz">POP QUIZ!</strong>':'')+label(`${who?'Who said it':'Over / Under'} · ${pad(turn+1)} / ${deck.length} · ${score} right`)+`<h1>${title}</h1><p>${prompt}</p>`,
     `<div class="arena ${who||threshold?'compact':''}">${who||threshold?`<div class="target">${token(r.kind,r.a)}</div>`:''}
-      <div class="choose">${buttons}</div>
+      <div class="choose${who?' whoChoices':''}">${buttons}</div>
       <div class="response" aria-live="polite">${revealed?
         `<div><b>${feedback}</b> ${outcome}</div><button class="pill" data-advance>${turn+1===deck.length?'See score':'Next round'} →</button>`:
         '<span>Tap your guess to reveal the counts.</span>'}</div></div>`,'quiz');
